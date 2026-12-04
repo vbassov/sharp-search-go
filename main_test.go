@@ -26,7 +26,7 @@ func TestParse(t *testing.T) {
 		{[]string{"--profile=clean", "--http"}, options{http: true, profile: "clean", addr: "127.0.0.1:8080"}, true},
 		{[]string{"--profile"}, options{}, false},
 		{[]string{"--profile=bing"}, options{}, false},
-		{[]string{"--http", "--addr", "0.0.0.0:9000"},options{http: true, addr: "0.0.0.0:9000"}, true},
+		{[]string{"--http", "--addr", "0.0.0.0:9000"}, options{http: true, addr: "0.0.0.0:9000"}, true},
 		{[]string{"--addr=[::1]:1"}, options{addr: "[::1]:1"}, true},
 		{[]string{"--addr"}, options{}, false},
 		{[]string{"--addr="}, options{}, false},

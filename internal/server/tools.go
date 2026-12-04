@@ -20,7 +20,9 @@ const toolsJSON = `{"tools":[` +
 	`"annotations":{"readOnlyHint":true,"openWorldHint":true}},` +
 	`{"name":"fetch","description":"Fetch a web page as Markdown. Reads pages that other fetch tools often can't, such as Reddit and sites behind bot checks. Long pages are split into chunks; to continue, pass the offset given at the end of the previous chunk.",` +
 	`"inputSchema":{"type":"object","properties":{"url":{"type":"string","description":"http or https URL"},` +
-	`"offset":{"type":"number","description":"Character offset to start from (default 0)"}},"required":["url"]},` +
+	`"offset":{"type":"number","description":"Character offset to start from (default 0)"},` +
+	`"select":{"type":"string","description":"CSS selector: return only the matching elements"},` +
+	`"links":{"type":"boolean","description":"Return only the links (of the matches, with select)"}},"required":["url"]},` +
 	`"annotations":{"readOnlyHint":true,"openWorldHint":true}}]}`
 
 // tools returns the tools of toolsJSON for AddTool.

@@ -421,7 +421,7 @@ func TestPage(t *testing.T) {
 	setup(t)
 	s, base := serve(t)
 	page, err := fetch(t, base+"/page", true)
-	if err != nil || page != (Page{URL: base + "/page", Title: "Arrived", Text: "Arrived"}) {
+	if err != nil || page.URL != base+"/page" || page.Title != "Arrived" || page.Text != "Arrived" || !strings.Contains(string(page.HTML), "Arrived") {
 		t.Fatalf("got %+v, %v", page, err)
 	}
 	if !strings.Contains(s.agents[0], "Safari/605.1.15") {
@@ -567,7 +567,7 @@ func TestBotCheckIsSolved(t *testing.T) {
 		return &challenge.Step{Method: "GET", URL: address + "?solution=abab", Cookie: " passed=1; other=x"}, nil
 	}
 	page, err := fetch(t, base+"/checked", true)
-	if err != nil || page != (Page{URL: base + "/checked", Text: "Welcome"}) {
+	if err != nil || page.URL != base+"/checked" || page.Title != "" || page.Text != "Welcome" {
 		t.Fatalf("got %+v, %v", page, err)
 	}
 	if len(seen) != 1 || s.count("/checked") != 2 {

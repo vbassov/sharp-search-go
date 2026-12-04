@@ -24,6 +24,7 @@ published it, or take it from the link above.
 | github.com/bogdanfinn/tls-client, bogdanfinn/utls | BSD-3-Clause |
 | github.com/bogdanfinn/fhttp | BSD-3-Clause (a fork of Go's net/http; no separate LICENSE file in the repository) |
 | github.com/dop251/goja, goja_nodejs | MIT |
+| github.com/andybalholm/cascadia | BSD-2-Clause |
 | golang.org/x/net, x/text, x/sys, x/crypto | BSD-3-Clause |
 
 Run `go list -m all` for the full list of indirect dependencies.

@@ -42,6 +42,11 @@ type Page struct {
 	URL   string `json:"url"`
 	Title string `json:"title"`
 	Text  string `json:"text"`
+
+	// HTML and Charset are the page as received, for reading part of it (markdown.Select and Links).
+	// They are empty for a page that is not HTML.
+	HTML    []byte `json:"-"`
+	Charset string `json:"-"`
 }
 
 // Unreadable is an error message meant for the agent, when a page can't be read.
@@ -164,7 +169,7 @@ func fetchIn(ctx context.Context, s session, address string, fallbacks bool) (Pa
 		shown = or(shown, got.url)
 	}
 	sparse := scripted && utf8.RuneCountInString(text) < sparseText && linkCount(got.body) < sparseLinks
-	return Page{URL: or(shown, got.url), Title: title, Text: text}, sparse, nil
+	return Page{URL: or(shown, got.url), Title: title, Text: text, HTML: got.body, Charset: got.charset}, sparse, nil
 }
 
 // challengeStep runs the page's scripts and returns the request they make, or nil if there is none

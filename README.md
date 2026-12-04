@@ -49,6 +49,13 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 | `--profile standard\|full\|clean` | Which providers RustXNG searches. `standard` (the default) has no web search engines, only APIs such as Wikipedia and GitHub. `full` adds web search providers (Yahoo, Naver, Keenable, Fynd) whose terms forbid automated use; read them first and use it for private purposes only. The Claude Code plugin starts with `--profile full`. |
 | `--scripts` | Run the JavaScript of bot-check pages in a sandboxed child process. Off by default. |
 
+## Tools
+
+- `search(query, limit?)`: title, URL and snippet of each result.
+- `fetch(url, offset?, select?, links?)`: a page as Markdown, in chunks of 40,000 characters. `select` is a CSS
+  selector and returns only the matching elements. `links: true` returns only the links (those inside the
+  matches, if `select` is given). The last two are not in the Python version.
+
 ## How it works
 
 - `fetch` talks TLS like Safari (`bogdanfinn/tls-client`) and connects only to the IP it resolved, so a

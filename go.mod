@@ -3,6 +3,7 @@ module github.com/vbassov/sharp-search-go
 go 1.27.0
 
 require (
+	github.com/andybalholm/cascadia v1.3.5
 	github.com/bogdanfinn/fhttp v0.7.3
 	github.com/bogdanfinn/tls-client v1.18.1
 	github.com/bogdanfinn/utls v1.8.2-barnius

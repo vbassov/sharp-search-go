@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vbassov/sharp-search-go/internal/fetch"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/vbassov/sharp-search-go/internal/fetch"
 )
 
 const initialize = `{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}`
@@ -162,7 +162,8 @@ func TestMalformedInput(t *testing.T) {
 	}
 }
 
-// python is TOOLS in src/server.py of sharp-search-rustxng, with the f-strings filled in.
+// python is TOOLS in src/server.py of sharp-search-rustxng, with the f-strings filled in, plus the
+// select and links parameters of fetch, which the Python version does not have.
 const python = `[
   {
     "name": "search",
@@ -184,7 +185,9 @@ const python = `[
       "type": "object",
       "properties": {
         "url": {"type": "string", "description": "http or https URL"},
-        "offset": {"type": "number", "description": "Character offset to start from (default 0)"}
+        "offset": {"type": "number", "description": "Character offset to start from (default 0)"},
+        "select": {"type": "string", "description": "CSS selector: return only the matching elements"},
+        "links": {"type": "boolean", "description": "Return only the links (of the matches, with select)"}
       },
       "required": ["url"]
     },

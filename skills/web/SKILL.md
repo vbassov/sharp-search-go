@@ -22,6 +22,16 @@ The sharp-search MCP server gives you two tools, `search` and `fetch`. Their ful
 `fetch` splits long pages into chunks. The end of each chunk says which `offset` to pass to get the next one.
 Call `fetch` again with the same URL and that `offset`. Stop as soon as you have the part you need.
 
+## Reading part of a page
+
+- `links: true` returns only the page's links as a list, with their text. Use it to find the page you
+  want to open next, such as an index of articles.
+- `select` takes a CSS selector, for example `#content` or `article h2`, and returns only the matching
+  elements. Use it when you know where the text is and the page is long. It does not tell you what
+  selectors exist: fetch the page or its links first.
+- Both together (`select` and `links: true`) list the links inside the matches.
+- Both need an HTML page. They fail for PDFs and other files.
+
 ## Habits
 
 1. Search first when you do not have a URL. Do not guess URLs.

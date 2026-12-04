@@ -13,9 +13,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vbassov/sharp-search-go/internal/fetch"
-	"github.com/vbassov/sharp-search-go/internal/search"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/vbassov/sharp-search-go/internal/fetch"
+	"github.com/vbassov/sharp-search-go/internal/markdown"
+	"github.com/vbassov/sharp-search-go/internal/search"
 )
 
 const (
@@ -196,16 +197,27 @@ func (a *app) search(ctx context.Context, arguments map[string]any) (string, err
 }
 
 func (a *app) fetch(ctx context.Context, arguments map[string]any) (string, error) {
-	return a.pagePart(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0))
+	links, _ := arguments["links"].(bool)
+	return a.pageView(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0), stringArgument(arguments, "select"), links)
 }
 
 // pagePart returns the chunk of the page at address that starts at offset. The first chunk is always
 // loaded again; the rest come from the pages kept.
 func (a *app) pagePart(ctx context.Context, address string, offset int) (string, error) {
+	return a.pageView(ctx, address, offset, "", false)
+}
+
+// pageView is pagePart for the whole page, or for what matches a CSS selector, or for its links
+// (those inside the matches, if there is a selector). The chunks are kept per view.
+func (a *app) pageView(ctx context.Context, address string, offset int, selector string, links bool) (string, error) {
+	key := address
+	if selector != "" || links {
+		key = fmt.Sprintf("%s\x00select=%s\x00links=%v", address, selector, links)
+	}
 	var p *page
 	if offset > 0 {
 		a.mu.Lock()
-		p = a.pages[address]
+		p = a.pages[key]
 		a.mu.Unlock()
 	}
 	if p == nil {
@@ -213,8 +225,14 @@ func (a *app) pagePart(ctx context.Context, address string, offset int) (string,
 		if err != nil {
 			return "", err
 		}
-		p = &page{url: loaded.URL, title: loaded.Title, text: []rune(loaded.Text)}
-		a.keep(address, p)
+		text := loaded.Text
+		if selector != "" || links {
+			if text, err = view(loaded, selector, links); err != nil {
+				return "", toolError(err.Error())
+			}
+		}
+		p = &page{url: loaded.URL, title: loaded.Title, text: []rune(text)}
+		a.keep(key, p)
 	}
 	start := min(max(0, offset), len(p.text))
 	end := min(len(p.text), start+pageCharacter)
@@ -237,6 +255,28 @@ func (a *app) pagePart(ctx context.Context, address string, offset int) (string,
 		part += fmt.Sprintf("\n\n[Characters %d-%d of %d. Use offset=%d to continue]", start, end, len(p.text), end)
 	}
 	return part, nil
+}
+
+// view is the text of a loaded page reduced to a selector, or to its links.
+func view(p fetch.Page, selector string, links bool) (string, error) {
+	if len(p.HTML) == 0 {
+		return "", errors.New("select and links need an HTML page, and this one is not")
+	}
+	if links {
+		found, err := markdown.Links(p.HTML, p.URL, p.Charset, selector)
+		if err != nil {
+			return "", err
+		}
+		return markdown.FormatLinks(found), nil
+	}
+	text, matched, err := markdown.Select(p.HTML, p.URL, p.Charset, selector)
+	if err != nil {
+		return "", err
+	}
+	if matched == 0 {
+		return fmt.Sprintf("(no element matches %q)", selector), nil
+	}
+	return text, nil
 }
 
 // keep remembers the page, and forgets the ones stored longest ago beyond keptPages.
