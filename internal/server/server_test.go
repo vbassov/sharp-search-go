@@ -163,7 +163,8 @@ func TestMalformedInput(t *testing.T) {
 }
 
 // python is TOOLS in src/server.py of sharp-search-rustxng, with the f-strings filled in, plus the
-// select and links parameters of fetch, which the Python version does not have.
+// select, links and max_chars parameters of fetch and its result size, which the Python version does
+// not have.
 const python = `[
   {
     "name": "search",
@@ -187,11 +188,13 @@ const python = `[
         "url": {"type": "string", "description": "http or https URL"},
         "offset": {"type": "number", "description": "Character offset to start from (default 0)"},
         "select": {"type": "string", "description": "CSS selector: return only the matching elements"},
-        "links": {"type": "boolean", "description": "Return only the links (of the matches, with select)"}
+        "links": {"type": "boolean", "description": "Return only the links (of the matches, with select)"},
+        "max_chars": {"type": "number", "description": "Characters to return (default 40000, at most 200000)"}
       },
       "required": ["url"]
     },
-    "annotations": {"readOnlyHint": true, "openWorldHint": true}
+    "annotations": {"readOnlyHint": true, "openWorldHint": true},
+    "_meta": {"anthropic/maxResultSizeChars": 200000}
   }
 ]`
 

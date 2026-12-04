@@ -19,13 +19,23 @@ The sharp-search MCP server gives you two tools, `search` and `fetch`. Their ful
 
 ## Long pages
 
-`fetch` returns at most 40,000 characters at a time (about 10,000 tokens). If the page is longer, the
-result ends with a line like `[Characters 0-40000 of 98284. Use offset=40000 to continue]`. Call `fetch`
-again with the same URL and that `offset` to get the next chunk. `offset` counts characters. Stop as soon
-as you have the part you need.
+`fetch` returns 40,000 characters at a time (about 10,000 tokens). If the page is longer, the result ends
+with a line like `[Characters 0-40000 of 98284. Use offset=40000 to continue]`. Call `fetch` again with
+the same URL and that `offset` to get the next chunk. `offset` counts characters. Stop as soon as you
+have the part you need.
 
-Before you read a long page chunk by chunk, consider `select` or `links` below: they often reach the part
-you want in one call.
+- **The whole text in a file.** When the server was started with a save folder (the plugin does this), a
+  long page also ends with a line like `[The whole text is saved in <path>]`. That file holds the entire
+  page as Markdown. Use `Grep` on it to find a word or a heading, and `Read` with a line range to read
+  just that part. This costs far fewer tokens than reading the page chunk by chunk, so prefer it for long
+  pages when you are looking for something specific. The files are cleaned up after about a day. If the line is
+  not there, the page is not saved: use `offset`.
+- **A bigger chunk.** `max_chars` sets how many characters to return, up to 200,000 (about 50,000 tokens).
+  The default is enough for most pages. Ask for more only when you need to read a long page straight
+  through, and remember that it costs context. A value that is not positive counts as the default; one
+  above 200,000 counts as 200,000. `offset` and `max_chars` can change between calls.
+- Before you read a long page chunk by chunk, consider `select` or `links` below: they often reach the
+  part you want in one call.
 
 ## Reading part of a page
 
@@ -37,7 +47,8 @@ you want in one call.
   elements as Markdown, in page order. An element inside another match is not repeated. It does not tell
   you what selectors exist: fetch the page or its links first to see what is there.
 - Both together (`select` and `links: true`) list the links inside the matches.
-- `offset` works with both: a long selection is split into the same 40,000-character chunks.
+- `offset`, `max_chars` and the saved file work with both: a long selection is split into chunks in the
+  same way, and the file holds the selection, not the whole page.
 - If nothing matches, the answer is `(no element matches "<selector>")` or `(no links found)`. A selector
   that cannot be parsed gives the error `invalid CSS selector: ...`: fix it and try again.
 
@@ -46,7 +57,7 @@ you want in one call.
 - **PDFs and other files** are not supported yet: the answer is `not a text page: application/pdf`. Look
   for an HTML version of the document, or say that you could not read the file.
 - `select` and `links` need an HTML page. On anything else they fail with an error.
-- It reads at most 2 MiB of a page and gives up after 30 seconds.
+- It downloads at most 2 MiB of a page and gives up after 30 seconds. A longer page is cut there.
 - Pages that need a login, or that build their content with JavaScript after loading, may come back empty
   or incomplete.
 - Some sites block it anyway. Say so, and try another result.

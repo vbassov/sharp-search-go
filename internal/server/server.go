@@ -24,9 +24,14 @@ const (
 	Name    = "sharp-search"
 	Version = "1.1.1"
 
-	defaultLimit  = search.DefaultLimit
-	maxLimit      = search.MaxLimit
+	defaultLimit = search.DefaultLimit
+	maxLimit     = search.MaxLimit
+	// pageCharacter is the characters of a page that fetch returns at once, unless max_chars asks
+	// for another number, at most maxCharacters. Claude Code keeps a tool result of up to 50,000
+	// characters in the conversation and puts a longer one in a file, unless the tool says it
+	// returns more: tools.go does, with the same number as maxCharacters.
 	pageCharacter = 40000
+	maxCharacters = 200000
 	keptPages     = 16
 	// concurrentCalls limits the tool calls that run at once. RustXNG idles at about 30 MB, and a fetch
 	// uses up to 75 MB.
@@ -47,6 +52,10 @@ type Options struct {
 	// Scripts solves JavaScript bot checks by running a page's own scripts, offline, in a child
 	// process. It is off by default (--scripts turns it on).
 	Scripts bool
+	// SaveDir is a folder where fetch saves the whole text of a page that it can't return at once, and
+	// says its path, so that the agent can search or read the file. Empty means pages are not saved
+	// (--save-dir sets it). Files older than a day are deleted when the server starts.
+	SaveDir string
 }
 
 // fetchPage loads a page. Tests replace it.
@@ -56,6 +65,7 @@ var fetchPage = fetch.Fetch
 type page struct {
 	url, title string
 	text       []rune
+	saved      string // the file with the whole text, or empty
 }
 
 // toolError is an error message for the agent.
@@ -67,6 +77,7 @@ type app struct {
 	engine    Searcher
 	fallbacks bool
 	scripts   bool
+	saveDir   string
 	work      chan struct{}
 
 	mu    sync.Mutex
@@ -80,7 +91,10 @@ func New(engine Searcher, o Options) *mcp.Server {
 }
 
 func newApp(engine Searcher, o Options) *app {
-	return &app{engine: engine, fallbacks: o.Fallbacks, scripts: o.Scripts, work: make(chan struct{}, concurrentCalls), pages: map[string]*page{}}
+	if o.SaveDir != "" {
+		removeOldPages(o.SaveDir, savedMaxAge)
+	}
+	return &app{engine: engine, fallbacks: o.Fallbacks, scripts: o.Scripts, saveDir: o.SaveDir, work: make(chan struct{}, concurrentCalls), pages: map[string]*page{}}
 }
 
 func (a *app) server() *mcp.Server {
@@ -198,18 +212,25 @@ func (a *app) search(ctx context.Context, arguments map[string]any) (string, err
 
 func (a *app) fetch(ctx context.Context, arguments map[string]any) (string, error) {
 	links, _ := arguments["links"].(bool)
-	return a.pageView(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0), stringArgument(arguments, "select"), links)
+	// A size that is not positive counts as no size.
+	size := number(arguments["max_chars"], pageCharacter)
+	if size <= 0 {
+		size = pageCharacter
+	}
+	size = min(size, maxCharacters)
+	return a.pageView(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0), stringArgument(arguments, "select"), links, size)
 }
 
 // pagePart returns the chunk of the page at address that starts at offset. The first chunk is always
 // loaded again; the rest come from the pages kept.
 func (a *app) pagePart(ctx context.Context, address string, offset int) (string, error) {
-	return a.pageView(ctx, address, offset, "", false)
+	return a.pageView(ctx, address, offset, "", false, pageCharacter)
 }
 
 // pageView is pagePart for the whole page, or for what matches a CSS selector, or for its links
-// (those inside the matches, if there is a selector). The chunks are kept per view.
-func (a *app) pageView(ctx context.Context, address string, offset int, selector string, links bool) (string, error) {
+// (those inside the matches, if there is a selector), with chunks of size characters. The chunks are
+// kept per view.
+func (a *app) pageView(ctx context.Context, address string, offset int, selector string, links bool, size int) (string, error) {
 	key := address
 	if selector != "" || links {
 		key = fmt.Sprintf("%s\x00select=%s\x00links=%v", address, selector, links)
@@ -232,10 +253,18 @@ func (a *app) pageView(ctx context.Context, address string, offset int, selector
 			}
 		}
 		p = &page{url: loaded.URL, title: loaded.Title, text: []rune(text)}
+		if a.saveDir != "" && len(p.text) > size {
+			saved, err := savePage(a.saveDir, key, address, p)
+			if err != nil {
+				// The page is still returned, in chunks.
+				fmt.Fprintf(os.Stderr, "sharp-search: could not save the page: %v\n", err)
+			}
+			p.saved = saved
+		}
 		a.keep(key, p)
 	}
 	start := min(max(0, offset), len(p.text))
-	end := min(len(p.text), start+pageCharacter)
+	end := min(len(p.text), start+size)
 	part := string(p.text[start:end])
 	if part == "" {
 		if start > 0 {
@@ -253,6 +282,9 @@ func (a *app) pageView(ctx context.Context, address string, offset int, selector
 	}
 	if end < len(p.text) {
 		part += fmt.Sprintf("\n\n[Characters %d-%d of %d. Use offset=%d to continue]", start, end, len(p.text), end)
+		if p.saved != "" {
+			part += fmt.Sprintf("\n[The whole text is saved in %s]", p.saved)
+		}
 	}
 	return part, nil
 }

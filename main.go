@@ -2,6 +2,11 @@
 // fetch, which reads a page as Markdown. It is a port of the Python src/server.py.
 //
 // Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port] [--profile standard|full|clean]
+// [--save-dir folder]
+//
+// --save-dir names a folder where fetch saves the whole text of a page that is longer than one answer,
+// and tells the agent the path of the file. Files older than a day are deleted at start. Without it
+// nothing is written to disk.
 //
 // --profile picks the RustXNG providers. The default, standard, has no web search engines, only APIs
 // such as Wikipedia and GitHub. full adds web search providers whose terms forbid automated use:
@@ -31,7 +36,7 @@ import (
 	"github.com/vbassov/sharp-search-go/internal/server"
 )
 
-const usage = "Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port] [--profile standard|full|clean]"
+const usage = "Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port] [--profile standard|full|clean] [--save-dir folder]"
 
 func main() {
 	// The binary runs itself in this hidden mode to solve a bot check under limits.
@@ -43,7 +48,7 @@ func main() {
 
 type options struct {
 	http, noFallbacks, scripts bool
-	addr, profile              string
+	addr, profile, saveDir     string
 }
 
 func parse(args []string) (options, bool) {
@@ -66,6 +71,17 @@ func parse(args []string) (options, bool) {
 			o.profile = args[i]
 		case strings.HasPrefix(arg, "--profile="):
 			o.profile = strings.TrimPrefix(arg, "--profile=")
+		case arg == "--save-dir" && i+1 < len(args):
+			i++
+			o.saveDir = args[i]
+			if o.saveDir == "" {
+				return o, false
+			}
+		case strings.HasPrefix(arg, "--save-dir="):
+			o.saveDir = strings.TrimPrefix(arg, "--save-dir=")
+			if o.saveDir == "" {
+				return o, false
+			}
 		default:
 			return o, false
 		}
@@ -121,7 +137,7 @@ func run(args []string) int {
 		os.Exit(0)
 	}()
 
-	s := server.New(engine, server.Options{Fallbacks: !o.noFallbacks, Scripts: o.scripts})
+	s := server.New(engine, server.Options{Fallbacks: !o.noFallbacks, Scripts: o.scripts, SaveDir: o.saveDir})
 	if o.http {
 		err = server.ServeHTTP(ctx, s, o.addr, func(a net.Addr) {
 			fmt.Fprintf(os.Stderr, "sharp-search-mcp: listening on http://%s/mcp\n", a)

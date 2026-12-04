@@ -22,8 +22,10 @@ const toolsJSON = `{"tools":[` +
 	`"inputSchema":{"type":"object","properties":{"url":{"type":"string","description":"http or https URL"},` +
 	`"offset":{"type":"number","description":"Character offset to start from (default 0)"},` +
 	`"select":{"type":"string","description":"CSS selector: return only the matching elements"},` +
-	`"links":{"type":"boolean","description":"Return only the links (of the matches, with select)"}},"required":["url"]},` +
-	`"annotations":{"readOnlyHint":true,"openWorldHint":true}}]}`
+	`"links":{"type":"boolean","description":"Return only the links (of the matches, with select)"},` +
+	`"max_chars":{"type":"number","description":"Characters to return (default 40000, at most 200000)"}},"required":["url"]},` +
+	`"annotations":{"readOnlyHint":true,"openWorldHint":true},` +
+	`"_meta":{"anthropic/maxResultSizeChars":200000}}]}`
 
 // tools returns the tools of toolsJSON for AddTool.
 func tools() []*mcp.Tool {

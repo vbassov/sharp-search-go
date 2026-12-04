@@ -47,16 +47,20 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 | `--addr host:port` | Address for `--http`. |
 | `--no-fallbacks` | Do not retry blocked pages with link-preview user agents (Slackbot, Twitterbot). |
 | `--profile standard\|full\|clean` | Which providers RustXNG searches. `standard` (the default) has no web search engines, only APIs such as Wikipedia and GitHub. `full` adds web search providers (Yahoo, Naver, Keenable, Fynd) whose terms forbid automated use; read them first and use it for private purposes only. The Claude Code plugin starts with `--profile full`. |
+| `--save-dir folder` | A long page is also saved there, as one Markdown file, and `fetch` ends its answer with the path, so that the agent can search or read the file instead of paging through it. Files older than a day are deleted when the server starts. Off by default: without it nothing is written to disk. The Claude Code plugin uses its data folder (`${CLAUDE_PLUGIN_DATA}/pages`). |
 | `--scripts` | Run the JavaScript of bot-check pages in a sandboxed child process. Off by default. |
 
 ## Tools
 
 - `search(query, limit?)`: title, URL and snippet of each result. `limit` defaults to 8 and is at most 20.
-- `fetch(url, offset?, select?, links?)`: a page as Markdown, in chunks of 40,000 characters (about 10,000
-  tokens). A long page ends with the `offset` to pass for the next chunk. `select` is a CSS selector and
-  returns only the matching elements. `links: true` returns only the links (those inside the matches, if
-  `select` is given). The last two are not in the Python version. Only HTML and text pages are read: a PDF
-  gives `not a text page: application/pdf`.
+- `fetch(url, offset?, select?, links?, max_chars?)`: a page as Markdown, in chunks of 40,000 characters (about
+  10,000 tokens). A long page ends with the `offset` to pass for the next chunk, and with the path of the
+  saved file if `--save-dir` is set. `max_chars` changes the chunk size, up to 200,000: the tool also tells
+  Claude Code (`anthropic/maxResultSizeChars`) that its results may be that long, because Claude Code
+  otherwise puts a result of more than 50,000 characters in a file. `select` is a CSS selector and returns
+  only the matching elements. `links: true` returns only the links (those inside the matches, if `select`
+  is given). `select`, `links` and `max_chars` are not in the Python version. Only HTML and text pages are
+  read: a PDF gives `not a text page: application/pdf`. A page is downloaded up to 2 MiB.
 
 ## How it works
 

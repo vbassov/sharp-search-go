@@ -66,9 +66,10 @@ for entry in "${platforms[@]}"; do
     repository: $repo,
     license: "MIT"
   }' >"$plugin/.claude-plugin/plugin.json"
-  # The plugin runs RustXNG with the full profile: the standard one has no web search engines.
-  jq -n --arg command "\${CLAUDE_PLUGIN_ROOT}/sharp-search$exe" '{
-    mcpServers: {"sharp-search": {command: $command, args: ["--profile", "full"]}}
+  # The plugin runs RustXNG with the full profile: the standard one has no web search engines. Long
+  # pages are saved in the plugin's data folder, which Claude Code keeps across updates.
+  jq -n --arg command "\${CLAUDE_PLUGIN_ROOT}/sharp-search$exe" --arg save "\${CLAUDE_PLUGIN_DATA}/pages" '{
+    mcpServers: {"sharp-search": {command: $command, args: ["--profile", "full", "--save-dir", $save]}}
   }' >"$plugin/.mcp.json"
   (cd "$plugin" && zip -qr "$out/plugin-$name.zip" .)
 done
