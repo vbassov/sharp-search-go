@@ -1,0 +1,38 @@
+<html><body>
+<p>
+<a href="/page">Same page</a> |
+<a href="/page#top">Same page with fragment</a> |
+<a href="#details">Fragment only</a> |
+<a href="/other">Other page</a> |
+<a href="/other#frag">Other with fragment</a> |
+<a href="sibling.html">Sibling</a> |
+<a href="../up/one.html?q=1&amp;r=2">Up one</a> |
+<a href="../../../way/up">Way up</a> |
+<a href="./dot/./path/../x">Dots</a> |
+<a href="?page=2">Query only</a> |
+<a href="//cdn.example.net/lib.js">Protocol relative</a> |
+<a href="https://example.org/abs">Absolute</a> |
+<a href="HTTP://Example.COM/Upper">Upper scheme</a> |
+<a href="http://example.org:8080/port?x=1#y">With port</a> |
+<a href="mailto:me@example.org">Mail</a> |
+<a href="tel:+123456">Phone</a> |
+<a href="javascript:void(0)">Script</a> |
+<a href="ftp://files.example.org/x">Ftp</a> |
+<a href="">Empty href</a> |
+<a>No href</a> |
+<a href="/img"><img src="/x.png" alt="only an image"></a> |
+<a href="/blank">   </a> |
+<a href=" /spaced ">Spaced href</a> |
+<a href="/with space/and%20more">Space inside</a> |
+<a href="/caf&eacute;">Accent path</a> |
+<a href="/outer">Outer <a href="/inner">inner</a> tail</a> |
+<a href="/long?t=0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789">Long address</a> |
+<a href="/boundary?t=0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789">Near the limit</a>
+</p>
+<a href="/block"><div>Block in link</div><p>Second block</p></a>
+<ul><li><a href="/a">Menu A</a></li><li><a href="/b">Menu B</a></li></ul>
+<h3><a href="/h">Linked heading</a></h3>
+<a href="/two">  Padded   label
+ over lines </a>
+<a href="/pre"><pre>code in link</pre></a>
+</body></html>

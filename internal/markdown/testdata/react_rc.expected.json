@@ -1,0 +1,6 @@
+{
+ "charset": "utf-8",
+ "title": "Streamed page",
+ "text": "# Feed\n\nIntro paragraph.\n\nLead text\n\nComment one\n\nmiddle text\n\nComment two with a [reply](https://site.test/reply)\n\ntail text\n\nAfter the boundary.",
+ "links": 1
+}

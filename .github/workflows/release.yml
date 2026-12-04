@@ -1,0 +1,115 @@
+name: release
+
+# A tag like v0.1.0 builds RustXNG and sharp-search for five platforms, publishes the release, and
+# updates the Claude Code marketplace file. "Run workflow" builds everything and keeps the files as
+# a build artifact, without publishing.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # RustXNG's original repository was removed, so this builds one pinned commit of a mirror.
+  RUSTXNG_REPO: https://github.com/nukularai/rustxng.git
+  RUSTXNG_COMMIT: 742dc9742b8cd0af97a946f58e50ffe350ae032c
+  RUST_VERSION: "1.99.1"
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+
+  rustxng:
+    name: rustxng (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-latest, target: x86_64-unknown-linux-gnu, exe: "" }
+          - { name: linux-arm64, os: ubuntu-latest, target: aarch64-unknown-linux-gnu, exe: "" }
+          - { name: macos-arm64, os: macos-latest, target: aarch64-apple-darwin, exe: "" }
+          - { name: macos-x64, os: macos-latest, target: x86_64-apple-darwin, exe: "" }
+          - { name: windows-x64, os: windows-latest, target: x86_64-pc-windows-msvc, exe: ".exe" }
+    steps:
+      - name: Get the pinned RustXNG source
+        shell: bash
+        run: |
+          git init -q rustxng-src
+          cd rustxng-src
+          git remote add origin "$RUSTXNG_REPO"
+          git fetch -q --depth 1 origin "$RUSTXNG_COMMIT"
+          git checkout -q FETCH_HEAD
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target "${{ matrix.target }}"
+          rustup default "$RUST_VERSION"
+      - name: Install the arm64 Linux cross compiler
+        if: matrix.name == 'linux-arm64'
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+      - name: Build
+        shell: bash
+        working-directory: rustxng-src
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+        run: >
+          cargo build --release --locked --bin rustxng
+          --config 'profile.release.strip="symbols"'
+          --target "${{ matrix.target }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustxng-${{ matrix.name }}
+          path: rustxng-src/target/${{ matrix.target }}/release/rustxng${{ matrix.exe }}
+          if-no-files-found: error
+
+  package:
+    needs: [test, rustxng]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v4
+        with:
+          path: rustxng
+          pattern: rustxng-*
+      - name: Build the archives and the plugin zips
+        run: scripts/package.sh "${GITHUB_REF_NAME}" rustxng dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
+      - name: Update the marketplace file
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          scripts/marketplace.sh "$GITHUB_REF_NAME" dist/SHA256SUMS >.claude-plugin/marketplace.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .claude-plugin/marketplace.json
+          git commit -m "Marketplace: $GITHUB_REF_NAME" || exit 0
+          git push origin main

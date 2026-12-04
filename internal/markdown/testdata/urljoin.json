@@ -1,0 +1,4682 @@
+[
+ {
+  "base": "https://site.test/",
+  "href": "",
+  "joined": "https://site.test/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x",
+  "joined": "https://site.test/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "./x",
+  "joined": "https://site.test/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "../x",
+  "joined": "https://site.test/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/",
+  "joined": "https://site.test/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/../y",
+  "joined": "https://site.test/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/./y/.",
+  "joined": "https://site.test/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/..",
+  "joined": "https://site.test/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/",
+  "href": "..",
+  "joined": "https://site.test/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/",
+  "href": ".",
+  "joined": "https://site.test/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/",
+  "href": "./",
+  "joined": "https://site.test/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "../",
+  "joined": "https://site.test/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "?q=1",
+  "joined": "https://site.test/?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "?",
+  "joined": "https://site.test/",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "#f",
+  "joined": "https://site.test/#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/",
+  "href": "#",
+  "joined": "https://site.test/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x#f",
+  "joined": "https://site.test/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x?q#f",
+  "joined": "https://site.test/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "//",
+  "joined": "https://site.test/",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x;a=1",
+  "joined": "https://site.test/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/y;z",
+  "joined": "https://site.test/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/",
+  "href": ";p",
+  "joined": "https://site.test/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "1a:b",
+  "joined": "https://site.test/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "+a:b",
+  "joined": "https://site.test/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "ht tp://x",
+  "joined": "https://site.test/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x\u0000y",
+  "joined": "https://site.test/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "a//b",
+  "joined": "https://site.test/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "",
+  "joined": "https://site.test/page",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x",
+  "joined": "https://site.test/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "./x",
+  "joined": "https://site.test/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "../x",
+  "joined": "https://site.test/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/",
+  "joined": "https://site.test/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/../y",
+  "joined": "https://site.test/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/./y/.",
+  "joined": "https://site.test/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/..",
+  "joined": "https://site.test/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "..",
+  "joined": "https://site.test/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": ".",
+  "joined": "https://site.test/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "./",
+  "joined": "https://site.test/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "../",
+  "joined": "https://site.test/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "?q=1",
+  "joined": "https://site.test/page?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "?",
+  "joined": "https://site.test/page",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "#f",
+  "joined": "https://site.test/page#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "#",
+  "joined": "https://site.test/page",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x#f",
+  "joined": "https://site.test/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x?q#f",
+  "joined": "https://site.test/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "//",
+  "joined": "https://site.test/page",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x;a=1",
+  "joined": "https://site.test/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/y;z",
+  "joined": "https://site.test/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": ";p",
+  "joined": "https://site.test/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "1a:b",
+  "joined": "https://site.test/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "+a:b",
+  "joined": "https://site.test/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "ht tp://x",
+  "joined": "https://site.test/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x\u0000y",
+  "joined": "https://site.test/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "a//b",
+  "joined": "https://site.test/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/page",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "",
+  "joined": "https://site.test/dir/page.html?x=1#frag",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x",
+  "joined": "https://site.test/dir/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "./x",
+  "joined": "https://site.test/dir/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "../x",
+  "joined": "https://site.test/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/",
+  "joined": "https://site.test/dir/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/../y",
+  "joined": "https://site.test/dir/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/./y/.",
+  "joined": "https://site.test/dir/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/..",
+  "joined": "https://site.test/dir/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "..",
+  "joined": "https://site.test/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": ".",
+  "joined": "https://site.test/dir/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "./",
+  "joined": "https://site.test/dir/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "../",
+  "joined": "https://site.test/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "?q=1",
+  "joined": "https://site.test/dir/page.html?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "?",
+  "joined": "https://site.test/dir/page.html?x=1",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "#f",
+  "joined": "https://site.test/dir/page.html?x=1#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "#",
+  "joined": "https://site.test/dir/page.html?x=1",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x#f",
+  "joined": "https://site.test/dir/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x?q#f",
+  "joined": "https://site.test/dir/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "//",
+  "joined": "https://site.test/dir/page.html?x=1",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x;a=1",
+  "joined": "https://site.test/dir/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/y;z",
+  "joined": "https://site.test/dir/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": ";p",
+  "joined": "https://site.test/dir/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "1a:b",
+  "joined": "https://site.test/dir/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "+a:b",
+  "joined": "https://site.test/dir/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "ht tp://x",
+  "joined": "https://site.test/dir/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x\u0000y",
+  "joined": "https://site.test/dir/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/dir/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "a//b",
+  "joined": "https://site.test/dir/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/dir/page.html?x=1#frag",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x",
+  "joined": "https://site.test/a/b/c/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "./x",
+  "joined": "https://site.test/a/b/c/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "../x",
+  "joined": "https://site.test/a/b/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "../../x",
+  "joined": "https://site.test/a/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/",
+  "joined": "https://site.test/a/b/c/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/../y",
+  "joined": "https://site.test/a/b/c/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/./y/.",
+  "joined": "https://site.test/a/b/c/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/..",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "..",
+  "joined": "https://site.test/a/b/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": ".",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "./",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "../",
+  "joined": "https://site.test/a/b/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "?q=1",
+  "joined": "https://site.test/a/b/c/?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "?",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "#f",
+  "joined": "https://site.test/a/b/c/#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "#",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x#f",
+  "joined": "https://site.test/a/b/c/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x?q#f",
+  "joined": "https://site.test/a/b/c/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "//",
+  "joined": "https://site.test/a/b/c/",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x;a=1",
+  "joined": "https://site.test/a/b/c/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/y;z",
+  "joined": "https://site.test/a/b/c/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": ";p",
+  "joined": "https://site.test/a/b/c/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "1a:b",
+  "joined": "https://site.test/a/b/c/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "+a:b",
+  "joined": "https://site.test/a/b/c/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "ht tp://x",
+  "joined": "https://site.test/a/b/c/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x\u0000y",
+  "joined": "https://site.test/a/b/c/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/a/b/c/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "a//b",
+  "joined": "https://site.test/a/b/c/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/a/b/c/",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/a/b/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "http://site.test",
+  "href": "",
+  "joined": "http://site.test",
+  "defrag": ""
+ },
+ {
+  "base": "http://site.test",
+  "href": "/",
+  "joined": "http://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x",
+  "joined": "http://site.test/x",
+  "defrag": "x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/x",
+  "joined": "http://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "./x",
+  "joined": "http://site.test/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "../x",
+  "joined": "http://site.test/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "../../x",
+  "joined": "http://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "../../../../x",
+  "joined": "http://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/",
+  "joined": "http://site.test/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/../y",
+  "joined": "http://site.test/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/./y/.",
+  "joined": "http://site.test/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/..",
+  "joined": "http://site.test/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "http://site.test",
+  "href": "..",
+  "joined": "http://site.test/",
+  "defrag": ".."
+ },
+ {
+  "base": "http://site.test",
+  "href": ".",
+  "joined": "http://site.test/",
+  "defrag": "."
+ },
+ {
+  "base": "http://site.test",
+  "href": "./",
+  "joined": "http://site.test/",
+  "defrag": "./"
+ },
+ {
+  "base": "http://site.test",
+  "href": "../",
+  "joined": "http://site.test/",
+  "defrag": "../"
+ },
+ {
+  "base": "http://site.test",
+  "href": "?q=1",
+  "joined": "http://site.test?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "http://site.test",
+  "href": "?",
+  "joined": "http://site.test",
+  "defrag": "?"
+ },
+ {
+  "base": "http://site.test",
+  "href": "#f",
+  "joined": "http://site.test#f",
+  "defrag": ""
+ },
+ {
+  "base": "http://site.test",
+  "href": "#",
+  "joined": "http://site.test",
+  "defrag": ""
+ },
+ {
+  "base": "http://site.test",
+  "href": "/p#f",
+  "joined": "http://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x#f",
+  "joined": "http://site.test/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x?q#f",
+  "joined": "http://site.test/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "http://site.test",
+  "href": "//other.test/p",
+  "joined": "http://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "http://site.test",
+  "href": "//other.test",
+  "joined": "http://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "http://site.test",
+  "href": "//",
+  "joined": "http://site.test",
+  "defrag": "//"
+ },
+ {
+  "base": "http://site.test",
+  "href": "///x",
+  "joined": "http://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "HTTP://Other.Test/A",
+  "joined": "http://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "http://site.test",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "http://site.test",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "http://site.test",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "http://site.test",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "http://site.test",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "http://site.test",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "http://site.test",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "http://site.test",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "http://site.test",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "http://site.test",
+  "href": " /spaced ",
+  "joined": "http://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "http://site.test",
+  "href": "\t/x\n",
+  "joined": "http://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/a b",
+  "joined": "http://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/a%20b",
+  "joined": "http://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/café",
+  "joined": "http://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/日本語?q=значение",
+  "joined": "http://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http:other",
+  "joined": "http://site.test/other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http:/other",
+  "joined": "http://site.test/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://",
+  "joined": "http://site.test",
+  "defrag": "http://"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http:///x",
+  "joined": "http://site.test/x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x;a=1",
+  "joined": "http://site.test/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/x;a=1/y;b=2",
+  "joined": "http://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/y;z",
+  "joined": "http://site.test/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "http://site.test",
+  "href": ";p",
+  "joined": "http://site.test/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "http://site.test",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "1a:b",
+  "joined": "http://site.test/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "+a:b",
+  "joined": "http://site.test/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "http://site.test",
+  "href": "ht tp://x",
+  "joined": "http://site.test/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/x?y#z?w",
+  "joined": "http://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "http://site.test",
+  "href": "//a.test:80/",
+  "joined": "http://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "http://site.test",
+  "href": "x\u0000y",
+  "joined": "http://site.test/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "http://site.test",
+  "href": "\u0001/x",
+  "joined": "http://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "http://site.test",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "\\\\a.test\\b",
+  "joined": "http://site.test/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/./a/../../b",
+  "joined": "http://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "a//b",
+  "joined": "http://site.test/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "//a.test//b",
+  "joined": "http://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "http://site.test",
+  "href": "/a/b/..",
+  "joined": "http://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "http://site.test",
+  "href": "/a/b/.",
+  "joined": "http://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "http://site.test",
+  "href": "x/y/../../..",
+  "joined": "http://site.test/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "defrag": ""
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/",
+  "joined": "https://user:pw@site.test:8443/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "./x",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "../x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "../../x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "../../../../x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/../y",
+  "joined": "https://user:pw@site.test:8443/p;a=1/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/./y/.",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/..",
+  "joined": "https://user:pw@site.test:8443/p;a=1/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "..",
+  "joined": "https://user:pw@site.test:8443/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": ".",
+  "joined": "https://user:pw@site.test:8443/p;a=1/",
+  "defrag": "."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "./",
+  "joined": "https://user:pw@site.test:8443/p;a=1/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "../",
+  "joined": "https://user:pw@site.test:8443/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "?q=1",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "?",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "defrag": "?"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "#f",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "#",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "defrag": ""
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/p#f",
+  "joined": "https://user:pw@site.test:8443/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x#f",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x?q#f",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "//",
+  "joined": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "defrag": "//"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "///x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": " /spaced ",
+  "joined": "https://user:pw@site.test:8443/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "\t/x\n",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/a b",
+  "joined": "https://user:pw@site.test:8443/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/a%20b",
+  "joined": "https://user:pw@site.test:8443/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/café",
+  "joined": "https://user:pw@site.test:8443/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/日本語?q=значение",
+  "joined": "https://user:pw@site.test:8443/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x;a=1",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://user:pw@site.test:8443/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/y;z",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": ";p",
+  "joined": "https://user:pw@site.test:8443/p;a=1/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "1a:b",
+  "joined": "https://user:pw@site.test:8443/p;a=1/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "+a:b",
+  "joined": "https://user:pw@site.test:8443/p;a=1/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "ht tp://x",
+  "joined": "https://user:pw@site.test:8443/p;a=1/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/x?y#z?w",
+  "joined": "https://user:pw@site.test:8443/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x\u0000y",
+  "joined": "https://user:pw@site.test:8443/p;a=1/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "\u0001/x",
+  "joined": "https://user:pw@site.test:8443/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "\\\\a.test\\b",
+  "joined": "https://user:pw@site.test:8443/p;a=1/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/./a/../../b",
+  "joined": "https://user:pw@site.test:8443/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "a//b",
+  "joined": "https://user:pw@site.test:8443/p;a=1/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/a/b/..",
+  "joined": "https://user:pw@site.test:8443/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "/a/b/.",
+  "joined": "https://user:pw@site.test:8443/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://user:pw@site.test:8443/p;a=1/q;b=2?z=3",
+  "href": "x/y/../../..",
+  "joined": "https://user:pw@site.test:8443/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "",
+  "joined": "https://site.test/dir/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x",
+  "joined": "https://site.test/dir/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "./x",
+  "joined": "https://site.test/dir/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "../x",
+  "joined": "https://site.test/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/",
+  "joined": "https://site.test/dir/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/../y",
+  "joined": "https://site.test/dir/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/./y/.",
+  "joined": "https://site.test/dir/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/..",
+  "joined": "https://site.test/dir/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "..",
+  "joined": "https://site.test/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": ".",
+  "joined": "https://site.test/dir/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "./",
+  "joined": "https://site.test/dir/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "../",
+  "joined": "https://site.test/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "?q=1",
+  "joined": "https://site.test/dir/?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "?",
+  "joined": "https://site.test/dir/",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "#f",
+  "joined": "https://site.test/dir/#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "#",
+  "joined": "https://site.test/dir/",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x#f",
+  "joined": "https://site.test/dir/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x?q#f",
+  "joined": "https://site.test/dir/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "//",
+  "joined": "https://site.test/dir/",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x;a=1",
+  "joined": "https://site.test/dir/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/y;z",
+  "joined": "https://site.test/dir/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": ";p",
+  "joined": "https://site.test/dir/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "1a:b",
+  "joined": "https://site.test/dir/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "+a:b",
+  "joined": "https://site.test/dir/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "ht tp://x",
+  "joined": "https://site.test/dir/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x\u0000y",
+  "joined": "https://site.test/dir/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/dir/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "a//b",
+  "joined": "https://site.test/dir/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/dir/",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "",
+  "joined": "https://site.test/a//b/c",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/",
+  "joined": "https://site.test/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x",
+  "joined": "https://site.test/a/b/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/x",
+  "joined": "https://site.test/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "./x",
+  "joined": "https://site.test/a/b/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "../x",
+  "joined": "https://site.test/a/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "../../../../x",
+  "joined": "https://site.test/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/",
+  "joined": "https://site.test/a/b/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/../y",
+  "joined": "https://site.test/a/b/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/./y/.",
+  "joined": "https://site.test/a/b/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/..",
+  "joined": "https://site.test/a/b/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "..",
+  "joined": "https://site.test/a/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": ".",
+  "joined": "https://site.test/a/b/",
+  "defrag": "."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "./",
+  "joined": "https://site.test/a/b/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "../",
+  "joined": "https://site.test/a/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "?q=1",
+  "joined": "https://site.test/a//b/c?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "?",
+  "joined": "https://site.test/a//b/c",
+  "defrag": "?"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "#f",
+  "joined": "https://site.test/a//b/c#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "#",
+  "joined": "https://site.test/a//b/c",
+  "defrag": ""
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/p#f",
+  "joined": "https://site.test/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x#f",
+  "joined": "https://site.test/a/b/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x?q#f",
+  "joined": "https://site.test/a/b/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "//",
+  "joined": "https://site.test/a//b/c",
+  "defrag": "//"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "///x",
+  "joined": "https://site.test/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": " /spaced ",
+  "joined": "https://site.test/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "\t/x\n",
+  "joined": "https://site.test/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/a b",
+  "joined": "https://site.test/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/a%20b",
+  "joined": "https://site.test/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/café",
+  "joined": "https://site.test/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/日本語?q=значение",
+  "joined": "https://site.test/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x;a=1",
+  "joined": "https://site.test/a/b/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://site.test/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/y;z",
+  "joined": "https://site.test/a/b/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": ";p",
+  "joined": "https://site.test/a/b/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "1a:b",
+  "joined": "https://site.test/a/b/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "+a:b",
+  "joined": "https://site.test/a/b/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "ht tp://x",
+  "joined": "https://site.test/a/b/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/x?y#z?w",
+  "joined": "https://site.test/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x\u0000y",
+  "joined": "https://site.test/a/b/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "\u0001/x",
+  "joined": "https://site.test/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "\\\\a.test\\b",
+  "joined": "https://site.test/a/b/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/./a/../../b",
+  "joined": "https://site.test/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "a//b",
+  "joined": "https://site.test/a/b/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/a/b/..",
+  "joined": "https://site.test/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "/a/b/.",
+  "joined": "https://site.test/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://site.test/a//b/c",
+  "href": "x/y/../../..",
+  "joined": "https://site.test/a/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "",
+  "joined": "https://[::1]:8080/x",
+  "defrag": ""
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/",
+  "joined": "https://[::1]:8080/",
+  "defrag": "/"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "./x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "./x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "../x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "../x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "../../x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "../../../../x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/",
+  "joined": "https://[::1]:8080/x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/../y",
+  "joined": "https://[::1]:8080/y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/./y/.",
+  "joined": "https://[::1]:8080/x/y/",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/..",
+  "joined": "https://[::1]:8080/",
+  "defrag": "x/.."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "..",
+  "joined": "https://[::1]:8080/",
+  "defrag": ".."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": ".",
+  "joined": "https://[::1]:8080/",
+  "defrag": "."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "./",
+  "joined": "https://[::1]:8080/",
+  "defrag": "./"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "../",
+  "joined": "https://[::1]:8080/",
+  "defrag": "../"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "?q=1",
+  "joined": "https://[::1]:8080/x?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "?",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "?"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "#f",
+  "joined": "https://[::1]:8080/x#f",
+  "defrag": ""
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "#",
+  "joined": "https://[::1]:8080/x",
+  "defrag": ""
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/p#f",
+  "joined": "https://[::1]:8080/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x#f",
+  "joined": "https://[::1]:8080/x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x?q#f",
+  "joined": "https://[::1]:8080/x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "//other.test/p",
+  "joined": "https://other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "//other.test",
+  "joined": "https://other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "//",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "//"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "///x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "///x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": " /spaced ",
+  "joined": "https://[::1]:8080/spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "\t/x\n",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/a b",
+  "joined": "https://[::1]:8080/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/a%20b",
+  "joined": "https://[::1]:8080/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/café",
+  "joined": "https://[::1]:8080/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/日本語?q=значение",
+  "joined": "https://[::1]:8080/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x;a=1",
+  "joined": "https://[::1]:8080/x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/x;a=1/y;b=2",
+  "joined": "https://[::1]:8080/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/y;z",
+  "joined": "https://[::1]:8080/x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": ";p",
+  "joined": "https://[::1]:8080/;p",
+  "defrag": ";p"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "1a:b",
+  "joined": "https://[::1]:8080/1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "+a:b",
+  "joined": "https://[::1]:8080/+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "ht tp://x",
+  "joined": "https://[::1]:8080/ht tp:/x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://[bad/x",
+  "joined": null,
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://bad]/x",
+  "joined": null,
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/x?y#z?w",
+  "joined": "https://[::1]:8080/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "//a.test:80/",
+  "joined": "https://a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x\u0000y",
+  "joined": "https://[::1]:8080/x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "\u0001/x",
+  "joined": "https://[::1]:8080/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "\\\\a.test\\b",
+  "joined": "https://[::1]:8080/\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/./a/../../b",
+  "joined": "https://[::1]:8080/b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "a//b",
+  "joined": "https://[::1]:8080/a/b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "//a.test//b",
+  "joined": "https://a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/a/b/..",
+  "joined": "https://[::1]:8080/a/",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "/a/b/.",
+  "joined": "https://[::1]:8080/a/b/",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "https://[::1]:8080/x",
+  "href": "x/y/../../..",
+  "joined": "https://[::1]:8080/",
+  "defrag": "x/y/../../.."
+ },
+ {
+  "base": "",
+  "href": "",
+  "joined": "",
+  "defrag": ""
+ },
+ {
+  "base": "",
+  "href": "/",
+  "joined": "/",
+  "defrag": "/"
+ },
+ {
+  "base": "",
+  "href": "x",
+  "joined": "x",
+  "defrag": "x"
+ },
+ {
+  "base": "",
+  "href": "/x",
+  "joined": "/x",
+  "defrag": "/x"
+ },
+ {
+  "base": "",
+  "href": "./x",
+  "joined": "./x",
+  "defrag": "./x"
+ },
+ {
+  "base": "",
+  "href": "../x",
+  "joined": "../x",
+  "defrag": "../x"
+ },
+ {
+  "base": "",
+  "href": "../../x",
+  "joined": "../../x",
+  "defrag": "../../x"
+ },
+ {
+  "base": "",
+  "href": "../../../../x",
+  "joined": "../../../../x",
+  "defrag": "../../../../x"
+ },
+ {
+  "base": "",
+  "href": "x/",
+  "joined": "x/",
+  "defrag": "x/"
+ },
+ {
+  "base": "",
+  "href": "x/../y",
+  "joined": "x/../y",
+  "defrag": "x/../y"
+ },
+ {
+  "base": "",
+  "href": "x/./y/.",
+  "joined": "x/./y/.",
+  "defrag": "x/./y/."
+ },
+ {
+  "base": "",
+  "href": "x/..",
+  "joined": "x/..",
+  "defrag": "x/.."
+ },
+ {
+  "base": "",
+  "href": "..",
+  "joined": "..",
+  "defrag": ".."
+ },
+ {
+  "base": "",
+  "href": ".",
+  "joined": ".",
+  "defrag": "."
+ },
+ {
+  "base": "",
+  "href": "./",
+  "joined": "./",
+  "defrag": "./"
+ },
+ {
+  "base": "",
+  "href": "../",
+  "joined": "../",
+  "defrag": "../"
+ },
+ {
+  "base": "",
+  "href": "?q=1",
+  "joined": "?q=1",
+  "defrag": "?q=1"
+ },
+ {
+  "base": "",
+  "href": "?",
+  "joined": "?",
+  "defrag": "?"
+ },
+ {
+  "base": "",
+  "href": "#f",
+  "joined": "#f",
+  "defrag": ""
+ },
+ {
+  "base": "",
+  "href": "#",
+  "joined": "#",
+  "defrag": ""
+ },
+ {
+  "base": "",
+  "href": "/p#f",
+  "joined": "/p#f",
+  "defrag": "/p"
+ },
+ {
+  "base": "",
+  "href": "x#f",
+  "joined": "x#f",
+  "defrag": "x"
+ },
+ {
+  "base": "",
+  "href": "x?q#f",
+  "joined": "x?q#f",
+  "defrag": "x?q"
+ },
+ {
+  "base": "",
+  "href": "//other.test/p",
+  "joined": "//other.test/p",
+  "defrag": "//other.test/p"
+ },
+ {
+  "base": "",
+  "href": "//other.test",
+  "joined": "//other.test",
+  "defrag": "//other.test"
+ },
+ {
+  "base": "",
+  "href": "//",
+  "joined": "//",
+  "defrag": "//"
+ },
+ {
+  "base": "",
+  "href": "///x",
+  "joined": "///x",
+  "defrag": "///x"
+ },
+ {
+  "base": "",
+  "href": "http://other.test/a/../b",
+  "joined": "http://other.test/a/../b",
+  "defrag": "http://other.test/a/../b"
+ },
+ {
+  "base": "",
+  "href": "HTTP://Other.Test/A",
+  "joined": "HTTP://Other.Test/A",
+  "defrag": "HTTP://Other.Test/A"
+ },
+ {
+  "base": "",
+  "href": "https://other.test",
+  "joined": "https://other.test",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "",
+  "href": "https://other.test?q",
+  "joined": "https://other.test?q",
+  "defrag": "https://other.test?q"
+ },
+ {
+  "base": "",
+  "href": "https://other.test#f",
+  "joined": "https://other.test#f",
+  "defrag": "https://other.test"
+ },
+ {
+  "base": "",
+  "href": "https://other.test:99/x;p?q#f",
+  "joined": "https://other.test:99/x;p?q#f",
+  "defrag": "https://other.test:99/x;p?q"
+ },
+ {
+  "base": "",
+  "href": "mailto:a@b.c",
+  "joined": "mailto:a@b.c",
+  "defrag": "mailto:a@b.c"
+ },
+ {
+  "base": "",
+  "href": "tel:+1",
+  "joined": "tel:+1",
+  "defrag": "tel:+1"
+ },
+ {
+  "base": "",
+  "href": "javascript:void(0)",
+  "joined": "javascript:void(0)",
+  "defrag": "javascript:void(0)"
+ },
+ {
+  "base": "",
+  "href": "ftp://f.test/x",
+  "joined": "ftp://f.test/x",
+  "defrag": "ftp://f.test/x"
+ },
+ {
+  "base": "",
+  "href": "data:text/plain,hi",
+  "joined": "data:text/plain,hi",
+  "defrag": "data:text/plain,hi"
+ },
+ {
+  "base": "",
+  "href": "file:///etc/x",
+  "joined": "file:///etc/x",
+  "defrag": "file:///etc/x"
+ },
+ {
+  "base": "",
+  "href": "ws://s.test/x",
+  "joined": "ws://s.test/x",
+  "defrag": "ws://s.test/x"
+ },
+ {
+  "base": "",
+  "href": "about:blank",
+  "joined": "about:blank",
+  "defrag": "about:blank"
+ },
+ {
+  "base": "",
+  "href": " /spaced ",
+  "joined": " /spaced ",
+  "defrag": " /spaced "
+ },
+ {
+  "base": "",
+  "href": "\t/x\n",
+  "joined": "\t/x\n",
+  "defrag": "\t/x\n"
+ },
+ {
+  "base": "",
+  "href": "/a b",
+  "joined": "/a b",
+  "defrag": "/a b"
+ },
+ {
+  "base": "",
+  "href": "/a%20b",
+  "joined": "/a%20b",
+  "defrag": "/a%20b"
+ },
+ {
+  "base": "",
+  "href": "/café",
+  "joined": "/café",
+  "defrag": "/café"
+ },
+ {
+  "base": "",
+  "href": "/日本語?q=значение",
+  "joined": "/日本語?q=значение",
+  "defrag": "/日本語?q=значение"
+ },
+ {
+  "base": "",
+  "href": "http:other",
+  "joined": "http:other",
+  "defrag": "http:other"
+ },
+ {
+  "base": "",
+  "href": "http:/other",
+  "joined": "http:/other",
+  "defrag": "http:/other"
+ },
+ {
+  "base": "",
+  "href": "http://",
+  "joined": "http://",
+  "defrag": "http://"
+ },
+ {
+  "base": "",
+  "href": "http:///x",
+  "joined": "http:///x",
+  "defrag": "http:///x"
+ },
+ {
+  "base": "",
+  "href": "x;a=1",
+  "joined": "x;a=1",
+  "defrag": "x;a=1"
+ },
+ {
+  "base": "",
+  "href": "/x;a=1/y;b=2",
+  "joined": "/x;a=1/y;b=2",
+  "defrag": "/x;a=1/y;b=2"
+ },
+ {
+  "base": "",
+  "href": "x/y;z",
+  "joined": "x/y;z",
+  "defrag": "x/y;z"
+ },
+ {
+  "base": "",
+  "href": ";p",
+  "joined": ";p",
+  "defrag": ";p"
+ },
+ {
+  "base": "",
+  "href": "a:b",
+  "joined": "a:b",
+  "defrag": "a:b"
+ },
+ {
+  "base": "",
+  "href": "1a:b",
+  "joined": "1a:b",
+  "defrag": "1a:b"
+ },
+ {
+  "base": "",
+  "href": "+a:b",
+  "joined": "+a:b",
+  "defrag": "+a:b"
+ },
+ {
+  "base": "",
+  "href": "a+b:c",
+  "joined": "a+b:c",
+  "defrag": "a+b:c"
+ },
+ {
+  "base": "",
+  "href": "ht tp://x",
+  "joined": "ht tp://x",
+  "defrag": "ht tp://x"
+ },
+ {
+  "base": "",
+  "href": "http://[::1]/x",
+  "joined": "http://[::1]/x",
+  "defrag": "http://[::1]/x"
+ },
+ {
+  "base": "",
+  "href": "http://[bad/x",
+  "joined": "http://[bad/x",
+  "defrag": "http://[bad/x"
+ },
+ {
+  "base": "",
+  "href": "http://bad]/x",
+  "joined": "http://bad]/x",
+  "defrag": "http://bad]/x"
+ },
+ {
+  "base": "",
+  "href": "http://a.test/x#y#z",
+  "joined": "http://a.test/x#y#z",
+  "defrag": "http://a.test/x"
+ },
+ {
+  "base": "",
+  "href": "http://a.test/x?y?z",
+  "joined": "http://a.test/x?y?z",
+  "defrag": "http://a.test/x?y?z"
+ },
+ {
+  "base": "",
+  "href": "/x?y#z?w",
+  "joined": "/x?y#z?w",
+  "defrag": "/x?y"
+ },
+ {
+  "base": "",
+  "href": "//a.test:80/",
+  "joined": "//a.test:80/",
+  "defrag": "//a.test:80/"
+ },
+ {
+  "base": "",
+  "href": "http://a.test/%7Efoo",
+  "joined": "http://a.test/%7Efoo",
+  "defrag": "http://a.test/%7Efoo"
+ },
+ {
+  "base": "",
+  "href": "x\u0000y",
+  "joined": "x\u0000y",
+  "defrag": "x\u0000y"
+ },
+ {
+  "base": "",
+  "href": "\u0001/x",
+  "joined": "\u0001/x",
+  "defrag": "\u0001/x"
+ },
+ {
+  "base": "",
+  "href": "http://a.test/a\\b",
+  "joined": "http://a.test/a\\b",
+  "defrag": "http://a.test/a\\b"
+ },
+ {
+  "base": "",
+  "href": "\\\\a.test\\b",
+  "joined": "\\\\a.test\\b",
+  "defrag": "\\\\a.test\\b"
+ },
+ {
+  "base": "",
+  "href": "/./a/../../b",
+  "joined": "/./a/../../b",
+  "defrag": "/./a/../../b"
+ },
+ {
+  "base": "",
+  "href": "a//b",
+  "joined": "a//b",
+  "defrag": "a//b"
+ },
+ {
+  "base": "",
+  "href": "//a.test//b",
+  "joined": "//a.test//b",
+  "defrag": "//a.test//b"
+ },
+ {
+  "base": "",
+  "href": "/a/b/..",
+  "joined": "/a/b/..",
+  "defrag": "/a/b/.."
+ },
+ {
+  "base": "",
+  "href": "/a/b/.",
+  "joined": "/a/b/.",
+  "defrag": "/a/b/."
+ },
+ {
+  "base": "",
+  "href": "x/y/../../..",
+  "joined": "x/y/../../..",
+  "defrag": "x/y/../../.."
+ }
+]

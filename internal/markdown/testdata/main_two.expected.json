@@ -1,0 +1,6 @@
+{
+ "charset": "utf-8",
+ "title": "Two mains",
+ "text": "Outside text\n\nFirst main with plenty of text in it, certainly more than the outside text of the page.\n\nSecond main with plenty of text in it as well, so the rule must not pick either of them.\n\nAn article is not used while mains exist.",
+ "links": 0
+}

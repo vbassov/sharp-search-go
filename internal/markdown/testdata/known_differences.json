@@ -1,0 +1,55 @@
+[
+ {
+  "file": "snip_table_text.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "title": "",
+   "text": "stray\n| amore\n\nafter",
+   "links": 0
+  }
+ },
+ {
+  "file": "snip_entities_loose.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "title": "",
+   "text": "a &amp b &copy c &nbsp d A B &bogus; &lt",
+   "links": 0
+  }
+ },
+ {
+  "file": "snip_textarea_pre.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "title": "",
+   "text": "rawl",
+   "links": 0
+  }
+ },
+ {
+  "file": "snip_a_block_in_p.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "title": "",
+   "text": "x [Block\n\nSecond](https://site.test/b)",
+   "links": 1
+  }
+ },
+ {
+  "file": "snip_only_comment.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "error": "ParserError: Document is empty",
+   "links_error": "ParserError: Document is empty"
+  }
+ },
+ {
+  "file": "snip_null_char.html",
+  "base": "https://site.test/p/q",
+  "python": {
+   "title": "",
+   "text": "a b",
+   "links": 0
+  }
+ }
+]

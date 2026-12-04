@@ -1,0 +1,70 @@
+# sharp-search-go
+
+An MCP server that gives an agent two tools: `search` (web search) and `fetch` (read a page as Markdown).
+One Go binary with no CGO, plus a small search engine ([RustXNG](https://github.com/nukularai/rustxng)) that
+it starts as a child process. No Docker, no browser, no API keys.
+
+A Go rewrite of [Belluxx/sharp-search](https://github.com/Belluxx/sharp-search) (Python + SearXNG + Deno).
+
+## Install
+
+### As a Claude Code plugin
+
+Each platform is its own plugin, because a plugin is one folder and holds one binary.
+
+```
+claude plugin marketplace add vbassov/sharp-search-go
+claude plugin install sharp-search-windows-x64@sharp-search-go
+```
+
+Replace `windows-x64` with `linux-x64`, `linux-arm64`, `macos-x64` or `macos-arm64`.
+The tools show up as `mcp__plugin_sharp-search-<platform>_sharp-search__search` and `...__fetch`.
+
+### From a release
+
+1. Download `sharp-search-<version>-<platform>` from the [releases](https://github.com/vbassov/sharp-search-go/releases) page.
+2. Unpack it. Keep `sharp-search` and `rustxng` in the same folder.
+3. Register it in any MCP client, for example:
+
+```
+claude mcp add sharp-search -- /path/to/sharp-search
+```
+
+### From source
+
+```
+go build -o sharp-search .
+```
+
+You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or point `RUSTXNG_BIN` at it.
+
+## Options
+
+| Flag | Effect |
+| --- | --- |
+| `--http` | Serve streamable HTTP instead of stdio. |
+| `--addr host:port` | Address for `--http`. |
+| `--no-fallbacks` | Do not retry blocked pages with link-preview user agents (Slackbot, Twitterbot). |
+| `--scripts` | Run the JavaScript of bot-check pages in a sandboxed child process. Off by default. |
+
+## How it works
+
+- `fetch` talks TLS like Safari (`bogdanfinn/tls-client`) and connects only to the IP it resolved, so a
+  redirect or DNS answer cannot reach private addresses. It follows at most 5 redirects, reads at most 2 MiB,
+  and gives up after 30 s.
+- The HTML to Markdown step is a port of the Python walker, checked against 102 fixtures made by the Python version.
+- `search` runs `rustxng` on a free loopback port and queries its JSON API. The child dies with the parent
+  (Job Object on Windows, `Pdeathsig` on Linux).
+- `--scripts` runs a JavaScript solver (goja) in a child process with time and memory limits. It gave no extra
+  pages in the benchmark, so it is off.
+
+## Results
+
+61 live bot-protected pages (`go run ./cmd/bots`): 41 readable, the same as the Python version.
+
+## Licenses
+
+The Go code is MIT. The release archives also contain RustXNG, which is AGPL-3.0. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for its source and the Go module licenses.
+
+Thanks to Belluxx for the original design.

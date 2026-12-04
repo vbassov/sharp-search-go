@@ -1,0 +1,7 @@
+<html><head><title>Segments</title></head><body>
+<div><h1>Report</h1>Start <span id="P:1"></span> end of line.</div>
+<div><p>Second</p><span id="P:2"></span><p>Third</p></div>
+<div hidden id="S:1">inserted <b>segment</b> text</div>
+<div hidden id="S:2"><p>Block segment</p><p>Another block</p></div>
+<script>$RS=function(a,b){};$RS("S:1","P:1");$RS("S:2","P:2")</script>
+</body></html>

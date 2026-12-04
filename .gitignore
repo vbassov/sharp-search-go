@@ -1,0 +1,3 @@
+sharp-search-go
+*.exe
+/dist/

@@ -1,0 +1,13 @@
+<html><head><title>Nested boundaries</title></head><body>
+<div id="app">
+<h1>Dashboard</h1>
+<!--$?--><template id="B:1"></template><p>Outer loading</p><!--$?--><template id="B:2"></template><p>Inner loading</p><!--/$--><p>Still outer loading</p><!--/$-->
+<p>Footer text</p>
+<!--$!--><template id="B:3"></template><p>Failed boundary fallback</p><!--/$-->
+<!--$?--><template id="B:9"></template><p>Never resolved</p><!--/$-->
+</div>
+<div hidden id="S:1"><p>Outer content</p><!--$?--><template id="B:2"></template><p>Inner in outer</p><!--/$--></div>
+<div hidden id="S:3"><p>Recovered content</p></div>
+<script>$RC("B:1","S:1");$RC("B:3","S:3")</script>
+<script>$RC("B:404","S:404");$RC("B:9","S:missing")</script>
+</body></html>
