@@ -66,8 +66,9 @@ for entry in "${platforms[@]}"; do
     repository: $repo,
     license: "MIT"
   }' >"$plugin/.claude-plugin/plugin.json"
+  # The plugin runs RustXNG with the full profile: the standard one has no web search engines.
   jq -n --arg command "\${CLAUDE_PLUGIN_ROOT}/sharp-search$exe" '{
-    mcpServers: {"sharp-search": {command: $command, args: []}}
+    mcpServers: {"sharp-search": {command: $command, args: ["--profile", "full"]}}
   }' >"$plugin/.mcp.json"
   (cd "$plugin" && zip -qr "$out/plugin-$name.zip" .)
 done

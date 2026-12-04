@@ -46,6 +46,7 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 | `--http` | Serve streamable HTTP instead of stdio. |
 | `--addr host:port` | Address for `--http`. |
 | `--no-fallbacks` | Do not retry blocked pages with link-preview user agents (Slackbot, Twitterbot). |
+| `--profile standard\|full\|clean` | Which providers RustXNG searches. `standard` (the default) has no web search engines, only APIs such as Wikipedia and GitHub. `full` adds web search providers (Yahoo, Naver, Keenable, Fynd) whose terms forbid automated use; read them first and use it for private purposes only. The Claude Code plugin starts with `--profile full`. |
 | `--scripts` | Run the JavaScript of bot-check pages in a sandboxed child process. Off by default. |
 
 ## How it works

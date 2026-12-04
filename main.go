@@ -1,7 +1,11 @@
 // Command sharp-search is an MCP server with two tools: search, backed by RustXNG on loopback, and
 // fetch, which reads a page as Markdown. It is a port of the Python src/server.py.
 //
-// Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port]
+// Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port] [--profile standard|full|clean]
+//
+// --profile picks the RustXNG providers. The default, standard, has no web search engines, only APIs
+// such as Wikipedia and GitHub. full adds web search providers whose terms forbid automated use:
+// read them first. Without the flag, RustXNG reads $RUSTXNG_PROFILE.
 //
 // It serves MCP over stdio (newline-delimited JSON-RPC), or with --http over Streamable HTTP at
 // 127.0.0.1:8080/mcp. With --no-fallbacks, a blocked page isn't fetched again with other user
@@ -27,7 +31,7 @@ import (
 	"github.com/vbassov/sharp-search-go/internal/server"
 )
 
-const usage = "Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port]"
+const usage = "Usage: sharp-search [--http] [--no-fallbacks] [--scripts] [--addr host:port] [--profile standard|full|clean]"
 
 func main() {
 	// The binary runs itself in this hidden mode to solve a bot check under limits.
@@ -39,7 +43,7 @@ func main() {
 
 type options struct {
 	http, noFallbacks, scripts bool
-	addr                       string
+	addr, profile              string
 }
 
 func parse(args []string) (options, bool) {
@@ -57,9 +61,19 @@ func parse(args []string) (options, bool) {
 			o.addr = args[i]
 		case strings.HasPrefix(arg, "--addr="):
 			o.addr = strings.TrimPrefix(arg, "--addr=")
+		case arg == "--profile" && i+1 < len(args):
+			i++
+			o.profile = args[i]
+		case strings.HasPrefix(arg, "--profile="):
+			o.profile = strings.TrimPrefix(arg, "--profile=")
 		default:
 			return o, false
 		}
+	}
+	switch o.profile {
+	case "", "standard", "full", "clean":
+	default:
+		return o, false
 	}
 	return o, o.addr != ""
 }
@@ -82,7 +96,7 @@ func run(args []string) int {
 	os.Stdout = os.Stderr
 
 	var engine server.Searcher
-	started, err := search.Start(context.Background(), "")
+	started, err := search.StartProfile(context.Background(), "", o.profile)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "sharp-search: %v\n", err)
 		engine = unavailable{err}

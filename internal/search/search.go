@@ -37,8 +37,9 @@ const (
 
 // Engine is a running RustXNG child process.
 type Engine struct {
-	bin    string
-	client *http.Client
+	bin     string
+	profile string
+	client  *http.Client
 
 	mu     sync.Mutex
 	child  *child
@@ -67,12 +68,19 @@ func (c *child) exited() bool {
 // An empty bin means: the environment variable RUSTXNG_BIN, else rustxng next to this executable,
 // else rustxng on PATH.
 func Start(ctx context.Context, bin string) (*Engine, error) {
+	return StartProfile(ctx, bin, "")
+}
+
+// StartProfile is Start with a RustXNG provider profile: standard, full or clean. An empty profile
+// leaves the choice to RustXNG ($RUSTXNG_PROFILE, else standard).
+func StartProfile(ctx context.Context, bin, profile string) (*Engine, error) {
 	path, err := resolve(bin)
 	if err != nil {
 		return nil, err
 	}
 	e := &Engine{
-		bin: path,
+		bin:     path,
+		profile: profile,
 		client: &http.Client{
 			Timeout: requestTimeout,
 			// A "!!" query asks the engine for a redirect to another website. Following it would load
@@ -127,7 +135,7 @@ func (e *Engine) startLocked(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		c, err := launch(e.bin, port)
+		c, err := launch(e.bin, port, e.profile)
 		if err != nil {
 			return fmt.Errorf("could not start %s: %w", e.bin, err)
 		}
@@ -167,8 +175,12 @@ func freePort() (int, error) {
 
 // launch starts the process. The goroutine that starts it keeps its OS thread and waits for the
 // process: on Linux the child dies with the thread that created it (Pdeathsig).
-func launch(bin string, port int) (*child, error) {
-	cmd := exec.Command(bin, "--bind", "127.0.0.1", "--port", strconv.Itoa(port))
+func launch(bin string, port int, profile string) (*child, error) {
+	args := []string{"--bind", "127.0.0.1", "--port", strconv.Itoa(port)}
+	if profile != "" {
+		args = append(args, "--profile", profile)
+	}
+	cmd := exec.Command(bin, args...)
 	// Stdout is the MCP stream. The child's output goes to stderr.
 	cmd.Stdout = os.Stderr
 	cmd.Stderr = os.Stderr
