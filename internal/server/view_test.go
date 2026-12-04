@@ -26,7 +26,7 @@ func TestSelectAndLinks(t *testing.T) {
 		t.Errorf("links: %q", links)
 	}
 	both := ask(t, a, "fetch", `{"url":"https://v.example/","select":"#y","links":true}`).text()
-	if both != "# V\nhttps://v.example/\n\n(the page has no text)" {
+	if both != "# V\nhttps://v.example/\n\n(no links found)" {
 		t.Errorf("select and links on a div without links: %q", both)
 	}
 	none := ask(t, a, "fetch", `{"url":"https://v.example/","select":"table"}`).text()

@@ -267,6 +267,9 @@ func view(p fetch.Page, selector string, links bool) (string, error) {
 		if err != nil {
 			return "", err
 		}
+		if len(found) == 0 {
+			return "(no links found)", nil
+		}
 		return markdown.FormatLinks(found), nil
 	}
 	text, matched, err := markdown.Select(p.HTML, p.URL, p.Charset, selector)
