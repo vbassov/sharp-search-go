@@ -51,10 +51,12 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 
 ## Tools
 
-- `search(query, limit?)`: title, URL and snippet of each result.
-- `fetch(url, offset?, select?, links?)`: a page as Markdown, in chunks of 40,000 characters. `select` is a CSS
-  selector and returns only the matching elements. `links: true` returns only the links (those inside the
-  matches, if `select` is given). The last two are not in the Python version.
+- `search(query, limit?)`: title, URL and snippet of each result. `limit` defaults to 8 and is at most 20.
+- `fetch(url, offset?, select?, links?)`: a page as Markdown, in chunks of 40,000 characters (about 10,000
+  tokens). A long page ends with the `offset` to pass for the next chunk. `select` is a CSS selector and
+  returns only the matching elements. `links: true` returns only the links (those inside the matches, if
+  `select` is given). The last two are not in the Python version. Only HTML and text pages are read: a PDF
+  gives `not a text page: application/pdf`.
 
 ## How it works
 
@@ -69,7 +71,8 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 
 ## Results
 
-61 live bot-protected pages (`go run ./cmd/bots`): 41 readable, the same as the Python version.
+61 live bot-protected pages (`go run ./cmd/bots`): 39 to 41 readable across runs (it varies by one or two between
+runs), the same as the Python version.
 
 ## Licenses
 
