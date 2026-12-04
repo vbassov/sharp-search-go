@@ -9,8 +9,8 @@
       "description": "Web search and page fetching for agents (linux-x64).",
       "source": {
         "source": "archive",
-        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.4/plugin-linux-x64.zip",
-        "sha256": "b2636ab8e96ba7f494eefdb1787349891995ebc68d61afcc824f012353e45466"
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.5/plugin-linux-x64.zip",
+        "sha256": "ed312fa294241415c2c219a3f1e34789e0ba664dba1c7643c33b47994e3aca8a"
       }
     },
     {
@@ -18,8 +18,8 @@
       "description": "Web search and page fetching for agents (linux-arm64).",
       "source": {
         "source": "archive",
-        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.4/plugin-linux-arm64.zip",
-        "sha256": "9ad7a1b97028927ccfb7ced5514041d5e05cd91de664817d6173b851df54fcb0"
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.5/plugin-linux-arm64.zip",
+        "sha256": "05d281475ade9096fae46e6b4ad544fafb7d3ffc5ea1c04739ab332007ab6340"
       }
     },
     {
@@ -27,8 +27,8 @@
       "description": "Web search and page fetching for agents (macos-x64).",
       "source": {
         "source": "archive",
-        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.4/plugin-macos-x64.zip",
-        "sha256": "334b2d5d6c50ab2bf84df8257eb956157f6a32f81130487600c3fe6b28a5827b"
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.5/plugin-macos-x64.zip",
+        "sha256": "fd95fd3c28b5bc005b84a27d0877289c4711cf2850207c4612e779b54500b17b"
       }
     },
     {
@@ -36,8 +36,8 @@
       "description": "Web search and page fetching for agents (macos-arm64).",
       "source": {
         "source": "archive",
-        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.4/plugin-macos-arm64.zip",
-        "sha256": "0775d18748d3bf1884e382249f74864c0c832002ac86e4ee6041fe5beb092f34"
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.5/plugin-macos-arm64.zip",
+        "sha256": "6eb6b77c0893db57cef64e6d4f0bf4c37354562171f9f2910bdf377baae4b9ca"
       }
     },
     {
@@ -45,8 +45,8 @@
       "description": "Web search and page fetching for agents (windows-x64).",
       "source": {
         "source": "archive",
-        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.4/plugin-windows-x64.zip",
-        "sha256": "c87fc0d52d7316c48158ce820d4b74a9067f1219b0d668c56a59007e6ea2460e"
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.5/plugin-windows-x64.zip",
+        "sha256": "fac794ef572e5d9ce3545e10f8d50c962dc1c421ec896cab1f0901cd4e86ada0"
       }
     }
   ]
