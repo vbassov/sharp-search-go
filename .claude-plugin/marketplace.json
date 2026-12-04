@@ -1,0 +1,53 @@
+{
+  "name": "sharp-search-go",
+  "owner": {
+    "name": "vbassov"
+  },
+  "plugins": [
+    {
+      "name": "sharp-search-linux-x64",
+      "description": "Web search and page fetching for agents (linux-x64).",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.0/plugin-linux-x64.zip",
+        "sha256": "486584caa6944ea657281b260e885ca1bd88573948bfc011aa2b729c6122fc3b"
+      }
+    },
+    {
+      "name": "sharp-search-linux-arm64",
+      "description": "Web search and page fetching for agents (linux-arm64).",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.0/plugin-linux-arm64.zip",
+        "sha256": "921b3a3af52c68beff64f6e33bb4f6171dd8de7e9568dd012a9897d061897b21"
+      }
+    },
+    {
+      "name": "sharp-search-macos-x64",
+      "description": "Web search and page fetching for agents (macos-x64).",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.0/plugin-macos-x64.zip",
+        "sha256": "544ed52ea4552324521e2029be6b8980b9d760bc781e5562e33d6ab7001b1042"
+      }
+    },
+    {
+      "name": "sharp-search-macos-arm64",
+      "description": "Web search and page fetching for agents (macos-arm64).",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.0/plugin-macos-arm64.zip",
+        "sha256": "9171b6900a2317eb94f64fb9ae5a15923736d136c88ee5ce857208a8f648dfec"
+      }
+    },
+    {
+      "name": "sharp-search-windows-x64",
+      "description": "Web search and page fetching for agents (windows-x64).",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/vbassov/sharp-search-go/releases/download/v0.1.0/plugin-windows-x64.zip",
+        "sha256": "cbbb24ddeb932fdae66f758492d04e2f8ae890928fca861bacfffb58a94d70d9"
+      }
+    }
+  ]
+}

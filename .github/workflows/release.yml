@@ -107,6 +107,7 @@ jobs:
         run: |
           git fetch origin main
           git checkout -B main origin/main
+          mkdir -p .claude-plugin
           scripts/marketplace.sh "$GITHUB_REF_NAME" dist/SHA256SUMS >.claude-plugin/marketplace.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
