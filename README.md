@@ -18,6 +18,7 @@ claude plugin install sharp-search-windows-x64@sharp-search-go
 ```
 
 Replace `windows-x64` with `linux-x64`, `linux-arm64`, `macos-x64` or `macos-arm64`.
+The plugin also carries a small `web` skill that tells the agent when to prefer `fetch` and how to read long pages.
 The tools show up as `mcp__plugin_sharp-search-<platform>_sharp-search__search` and `...__fetch`.
 
 ### From a release

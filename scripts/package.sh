@@ -57,6 +57,7 @@ for entry in "${platforms[@]}"; do
   plugin="$work/plugin-$name"
   mkdir -p "$plugin/.claude-plugin"
   cp -a "$stage/." "$plugin/"
+  cp -a "$root/skills" "$plugin/skills"
   jq -n --arg name "sharp-search-$name" --arg version "${version#v}" --arg repo "https://github.com/$repo" '{
     name: $name,
     version: $version,
