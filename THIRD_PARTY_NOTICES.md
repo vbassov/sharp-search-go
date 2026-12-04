@@ -5,12 +5,14 @@ sharp-search-go is a Go port of [Belluxx/sharp-search](https://github.com/Bellux
 
 ## RustXNG (shipped next to the program in the release archives)
 
-Search is done by [RustXNG](https://github.com/nukularai/rustxng), a SearXNG-compatible metasearch
+Search is done by [RustXNG](https://github.com/vbassov/rustxng), a SearXNG-compatible metasearch
 engine written in Rust, licensed under the **GNU AGPL-3.0**. It runs as a separate process, started
-by sharp-search on 127.0.0.1, and is not linked into the Go program.
+by sharp-search on 127.0.0.1, and is not linked into the Go program. The original repository was
+removed; <https://github.com/vbassov/rustxng> is our fork of the mirror
+<https://github.com/nukularai/rustxng>, kept unchanged so that the source stays available.
 
 - Source code of the exact version shipped: the commit named in `.github/workflows/release.yml`
-  (`RUSTXNG_COMMIT`) of <https://github.com/nukularai/rustxng>.
+  (`RUSTXNG_COMMIT`) of <https://github.com/vbassov/rustxng>.
 - License text: <https://www.gnu.org/licenses/agpl-3.0.txt>
 
 If you receive the binary, you may ask for the corresponding source from the repository that

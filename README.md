@@ -1,7 +1,7 @@
 # sharp-search-go
 
 An MCP server that gives an agent two tools: `search` (web search) and `fetch` (read a page as Markdown).
-One Go binary with no CGO, plus a small search engine ([RustXNG](https://github.com/nukularai/rustxng)) that
+One Go binary with no CGO, plus a small search engine ([RustXNG](https://github.com/vbassov/rustxng), our fork of a mirror, because the original repository was removed) that
 it starts as a child process. No Docker, no browser, no API keys.
 
 A Go rewrite of [Belluxx/sharp-search](https://github.com/Belluxx/sharp-search) (Python + SearXNG + Deno).
@@ -82,6 +82,23 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
 
 61 live bot-protected pages (`go run ./cmd/bots`): 39 to 41 readable across runs (it varies by one or two between
 runs), the same as the Python version.
+
+Speed and memory, against the Python version with the same RustXNG (Windows 11, one run each, a home
+connection, so the network dominates and small differences are noise):
+
+| | Go | Python |
+| --- | --- | --- |
+| Ready to answer | 0.3 to 1.1 s | 5.5 s |
+| Memory at rest (server and RustXNG) | 41 to 45 MB | 77 MB |
+| After 3 searches and 4 pages | 100 MB | 95 MB |
+| `search` | 0.8 to 1.3 s | 0.5 to 1.2 s |
+| `fetch` of a Wikipedia article | 0.7 to 1.2 s | 1.0 to 1.7 s |
+| `fetch` of a 540 KiB page | 0.5 s | 0.3 s |
+| What to install | one 37 MB program and RustXNG | Python and its packages, and RustXNG |
+
+The Go version wins on start and on memory at rest. Once pages are loaded the two are about the same.
+Pages are kept as text for `offset`: four multi-MB books (about 14 MB of text) brought the Go version to
+162 MB, so sixteen 6 MiB pages could take several hundred MB. Only the newest 16 pages are kept.
 
 ## Licenses
 

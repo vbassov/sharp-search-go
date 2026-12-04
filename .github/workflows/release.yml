@@ -13,8 +13,9 @@ permissions:
   contents: write
 
 env:
-  # RustXNG's original repository was removed, so this builds one pinned commit of a mirror.
-  RUSTXNG_REPO: https://github.com/nukularai/rustxng.git
+  # RustXNG's original repository was removed. This builds one pinned commit of our own fork of the
+  # nukularai mirror, so the source of the shipped binary cannot disappear.
+  RUSTXNG_REPO: https://github.com/vbassov/rustxng.git
   RUSTXNG_COMMIT: 742dc9742b8cd0af97a946f58e50ffe350ae032c
   RUST_VERSION: "1.99.1"
 
