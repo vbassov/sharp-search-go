@@ -3,6 +3,7 @@ package server
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -59,6 +60,73 @@ func savePage(dir, key, address string, p *page) (string, error) {
 		return "", err
 	}
 	return path, nil
+}
+
+// saveAs writes the whole text of the page to the file that save_to names, and returns its path. See
+// resolveSaveTo for what save_to may be. It never replaces a file.
+func (a *app) saveAs(name string, p *page) (string, error) {
+	path, err := resolveSaveTo(a.saveDir, name)
+	if err != nil {
+		return "", err
+	}
+	head := ""
+	if p.title != "" {
+		head = "# " + p.title + "\n"
+	}
+	// The agent chose the place, so the folders on the way are made if they are missing.
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return "", err
+	}
+	// O_EXCL: the file must not exist, not even as a link. Nothing the agent saves replaces a file.
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		if os.IsExist(err) {
+			return "", errors.New("that file already exists; use another name")
+		}
+		return "", err
+	}
+	_, werr := f.WriteString(head + p.url + "\n\n" + string(p.text) + "\n")
+	if cerr := f.Close(); werr == nil {
+		werr = cerr
+	}
+	if werr != nil {
+		os.Remove(path)
+		return "", werr
+	}
+	return path, nil
+}
+
+// resolveSaveTo turns the save_to of the agent into the file to write. The agent decides: a full path
+// is used as it is, and anything else is a name (or a path) inside the save folder. A name with no
+// extension gets ".md". Nothing else is checked: the agent may save wherever the user can write.
+func resolveSaveTo(saveDir, name string) (string, error) {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return "", errors.New("the file name is empty")
+	}
+	if filepath.IsAbs(name) {
+		return withExtension(filepath.Clean(name)), nil
+	}
+	if saveDir == "" {
+		return "", errors.New("this server has no save folder: give a full path")
+	}
+	return withExtension(filepath.Join(mustAbs(saveDir), name)), nil
+}
+
+// withExtension adds ".md" to a path whose file name has no extension.
+func withExtension(path string) string {
+	if filepath.Ext(path) == "" {
+		return path + ".md"
+	}
+	return path
+}
+
+// mustAbs is filepath.Abs, or the path as it is if that fails.
+func mustAbs(path string) string {
+	if abs, err := filepath.Abs(path); err == nil {
+		return abs
+	}
+	return path
 }
 
 // savedHost is the host of address as a file name part.

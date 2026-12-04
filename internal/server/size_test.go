@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -63,7 +64,7 @@ func TestSaveDir(t *testing.T) {
 		t.Fatalf("no path in the answer: ...%q", first[len(first)-120:])
 	}
 	path := strings.TrimSuffix(first[i+len(marker):], "]")
-	if filepath.Dir(path) != mustAbs(t, dir) || !savedName.MatchString(filepath.Base(path)) {
+	if filepath.Dir(path) != mustAbs(dir) || !savedName.MatchString(filepath.Base(path)) {
 		t.Errorf("path %q is not a saved name in %q", path, dir)
 	}
 	saved, err := os.ReadFile(path)
@@ -152,11 +153,76 @@ func TestSavedHost(t *testing.T) {
 	}
 }
 
-func mustAbs(t *testing.T, path string) string {
-	t.Helper()
-	abs, err := filepath.Abs(path)
-	if err != nil {
-		t.Fatal(err)
+func TestSaveTo(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "pages")
+	other := t.TempDir()
+	fakeFetch(t, map[string]fetch.Page{"https://s.example/": {URL: "https://s.example/", Title: "S", Text: "short text"}})
+	a := newApp(&fakeSearch{}, Options{SaveDir: dir})
+	const marker = "[The whole text is saved in "
+	const content = "# S\nhttps://s.example/\n\nshort text\n"
+	call := func(a *app, saveTo string) string {
+		return ask(t, a, "fetch", `{"url":"https://s.example/","save_to":`+jsonString(saveTo)+`}`).text()
 	}
-	return abs
+	check := func(path string) {
+		t.Helper()
+		if data, err := os.ReadFile(path); err != nil || string(data) != content {
+			t.Errorf("file %s: %q, %v", path, data, err)
+		}
+	}
+
+	// A name goes to the save folder, with .md added, even for a page that fits in one answer.
+	got := call(a, "ley-20000")
+	want := filepath.Join(mustAbs(dir), "ley-20000.md")
+	if !strings.HasSuffix(got, marker+want+"]") {
+		t.Errorf("name: %q", got)
+	}
+	check(want)
+
+	// A full path goes where the agent says, in any folder, with any name; the folders are made.
+	for _, path := range []string{
+		filepath.Join(other, "notes.txt"),
+		filepath.Join(other, "docs", "laws", "20000.md"),
+		filepath.Join(other, ".hidden", "page.md"),
+		filepath.Join(other, "run.ps1"),
+	} {
+		if got := call(a, path); !strings.HasSuffix(got, marker+path+"]") {
+			t.Errorf("path %q: %q", path, got)
+		}
+		check(path)
+	}
+	// A path with no extension gets .md, and a relative path with folders is inside the save folder.
+	if got := call(a, filepath.Join(other, "bare")); !strings.HasSuffix(got, marker+filepath.Join(other, "bare.md")+"]") {
+		t.Errorf("bare: %q", got)
+	}
+	nested := filepath.Join(mustAbs(dir), "a", "b.md")
+	if got := call(a, filepath.Join("a", "b.md")); !strings.HasSuffix(got, marker+nested+"]") {
+		t.Errorf("relative path: %q", got)
+	}
+	check(nested)
+
+	// The one thing it will not do is replace a file: the page is still returned, with the reason.
+	again := call(a, "ley-20000")
+	if !strings.Contains(again, "short text") || !strings.Contains(again, "[Not saved: that file already exists; use another name]") || strings.Contains(again, marker) {
+		t.Errorf("second save: %q", again)
+	}
+	check(want)
+
+	// No save_to means no save. A name needs a save folder, and a full path does not.
+	if got := call(a, ""); strings.Contains(got, marker) || strings.Contains(got, "Not saved") {
+		t.Errorf("empty save_to: %q", got)
+	}
+	bare := newApp(&fakeSearch{}, Options{})
+	if got := call(bare, "x"); !strings.Contains(got, "[Not saved: this server has no save folder: give a full path]") {
+		t.Errorf("no folder: %q", got)
+	}
+	free := filepath.Join(other, "no-folder-needed.md")
+	if got := call(bare, free); !strings.HasSuffix(got, marker+free+"]") {
+		t.Errorf("full path without a save folder: %q", got)
+	}
+	check(free)
+}
+
+func jsonString(s string) string {
+	out, _ := json.Marshal(s)
+	return string(out)
 }

@@ -56,6 +56,8 @@ type Options struct {
 	// says its path, so that the agent can search or read the file. Empty means pages are not saved
 	// (--save-dir sets it). Files older than a day are deleted when the server starts.
 	SaveDir string
+	// Whatever SaveDir is, the agent may ask fetch (save_to) to save a page to a path of its choice.
+	// A file that exists is never replaced. See resolveSaveTo.
 }
 
 // fetchPage loads a page. Tests replace it.
@@ -218,19 +220,19 @@ func (a *app) fetch(ctx context.Context, arguments map[string]any) (string, erro
 		size = pageCharacter
 	}
 	size = min(size, maxCharacters)
-	return a.pageView(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0), stringArgument(arguments, "select"), links, size)
+	return a.pageView(ctx, stringArgument(arguments, "url"), number(arguments["offset"], 0), stringArgument(arguments, "select"), links, size, stringArgument(arguments, "save_to"))
 }
 
 // pagePart returns the chunk of the page at address that starts at offset. The first chunk is always
 // loaded again; the rest come from the pages kept.
 func (a *app) pagePart(ctx context.Context, address string, offset int) (string, error) {
-	return a.pageView(ctx, address, offset, "", false, pageCharacter)
+	return a.pageView(ctx, address, offset, "", false, pageCharacter, "")
 }
 
 // pageView is pagePart for the whole page, or for what matches a CSS selector, or for its links
 // (those inside the matches, if there is a selector), with chunks of size characters. The chunks are
-// kept per view.
-func (a *app) pageView(ctx context.Context, address string, offset int, selector string, links bool, size int) (string, error) {
+// kept per view. A saveTo asks to save the whole text of the view in that file (see resolveSaveTo).
+func (a *app) pageView(ctx context.Context, address string, offset int, selector string, links bool, size int, saveTo string) (string, error) {
 	key := address
 	if selector != "" || links {
 		key = fmt.Sprintf("%s\x00select=%s\x00links=%v", address, selector, links)
@@ -253,7 +255,7 @@ func (a *app) pageView(ctx context.Context, address string, offset int, selector
 			}
 		}
 		p = &page{url: loaded.URL, title: loaded.Title, text: []rune(text)}
-		if a.saveDir != "" && len(p.text) > size {
+		if a.saveDir != "" && saveTo == "" && len(p.text) > size {
 			saved, err := savePage(a.saveDir, key, address, p)
 			if err != nil {
 				// The page is still returned, in chunks.
@@ -262,6 +264,14 @@ func (a *app) pageView(ctx context.Context, address string, offset int, selector
 			p.saved = saved
 		}
 		a.keep(key, p)
+	}
+	// A save the agent asked for. If it fails the page is still returned, with the reason.
+	named, note := "", ""
+	if saveTo != "" {
+		var err error
+		if named, err = a.saveAs(saveTo, p); err != nil {
+			note = fmt.Sprintf("\n[Not saved: %v]", err)
+		}
 	}
 	start := min(max(0, offset), len(p.text))
 	end := min(len(p.text), start+size)
@@ -282,10 +292,14 @@ func (a *app) pageView(ctx context.Context, address string, offset int, selector
 	}
 	if end < len(p.text) {
 		part += fmt.Sprintf("\n\n[Characters %d-%d of %d. Use offset=%d to continue]", start, end, len(p.text), end)
-		if p.saved != "" {
+		if p.saved != "" && named == "" {
 			part += fmt.Sprintf("\n[The whole text is saved in %s]", p.saved)
 		}
 	}
+	if named != "" {
+		part += fmt.Sprintf("\n\n[The whole text is saved in %s]", named)
+	}
+	part += note
 	return part, nil
 }
 

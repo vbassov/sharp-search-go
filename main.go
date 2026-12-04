@@ -6,7 +6,9 @@
 //
 // --save-dir names a folder where fetch saves the whole text of a page that is longer than one answer,
 // and tells the agent the path of the file. Files older than a day are deleted at start. Without it
-// nothing is written to disk.
+// nothing is written to disk. Whatever the folder, the agent can also save a page wherever it chooses,
+// on each call, with fetch's save_to: a full path, or a file name in that folder. A file that exists is
+// never replaced.
 //
 // --profile picks the RustXNG providers. The default, standard, has no web search engines, only APIs
 // such as Wikipedia and GitHub. full adds web search providers whose terms forbid automated use:
