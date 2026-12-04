@@ -69,7 +69,7 @@ have the part you need.
 - **PDFs and other files** are not supported yet: the answer is `not a text page: application/pdf`. Look
   for an HTML version of the document, or say that you could not read the file.
 - `select` and `links` need an HTML page. On anything else they fail with an error.
-- It downloads at most 2 MiB of a page and gives up after 30 seconds. A longer page is cut there.
+- It downloads at most 6 MiB of a page and gives up after 30 seconds. A longer page is cut there.
 - Pages that need a login, or that build their content with JavaScript after loading, may come back empty
   or incomplete.
 - Some sites block it anyway. Say so, and try another result.

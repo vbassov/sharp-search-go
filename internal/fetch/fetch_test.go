@@ -168,7 +168,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "/json":
 		answer(200, "application/json; charset=utf-8", `{"a": 1}`)
 	case "/big":
-		answer(200, "text/plain", strings.Repeat("a", 3<<20))
+		answer(200, "text/plain", strings.Repeat("a", maxBytes+1<<20))
 	case "/drip":
 		w.Header().Set("Content-Type", "text/html")
 		w.WriteHeader(200)

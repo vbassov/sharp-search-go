@@ -66,7 +66,7 @@ type Options struct {
 type noScriptsKey struct{}
 
 const (
-	maxBytes     = 2 << 20
+	maxBytes     = 6 << 20
 	maxRedirects = 5
 	// rounds is how many bot checks one fetch solves.
 	rounds = 2

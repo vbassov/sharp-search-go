@@ -65,12 +65,12 @@ You also need a `rustxng` binary. Put it next to `sharp-search`, on `PATH`, or p
   (a startup folder, a hidden configuration folder). The tool description and the skill tell the agent to
   choose the path itself, never from a page, but that is an instruction to a model, not a lock.
   `select`, `links`, `max_chars` and `save_to` are not in the Python version. Only HTML and text pages are
-  read: a PDF gives `not a text page: application/pdf`. A page is downloaded up to 2 MiB.
+  read: a PDF gives `not a text page: application/pdf`. A page is downloaded up to 6 MiB.
 
 ## How it works
 
 - `fetch` talks TLS like Safari (`bogdanfinn/tls-client`) and connects only to the IP it resolved, so a
-  redirect or DNS answer cannot reach private addresses. It follows at most 5 redirects, reads at most 2 MiB,
+  redirect or DNS answer cannot reach private addresses. It follows at most 5 redirects, reads at most 6 MiB,
   and gives up after 30 s.
 - The HTML to Markdown step is a port of the Python walker, checked against 102 fixtures made by the Python version.
 - `search` runs `rustxng` on a free loopback port and queries its JSON API. The child dies with the parent
