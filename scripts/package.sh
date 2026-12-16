@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds the release files: one archive per platform with sharp-search and rustxng, and one Claude
-# Code plugin zip per platform.
+# Code plugin zip per platform. Optionally stage Codex plugins in a separate directory.
 #
-# Usage: scripts/package.sh <version> <rustxng-dir> <out-dir>
+# Usage: scripts/package.sh <version> <rustxng-dir> <out-dir> [codex-dir]
 #   <rustxng-dir> holds one folder per platform, rustxng-<name>/rustxng[.exe], as the build jobs
 #   upload them.
 set -euo pipefail
@@ -72,6 +72,9 @@ for entry in "${platforms[@]}"; do
     mcpServers: {"sharp-search": {command: $command, args: ["--profile", "full", "--save-dir", $save]}}
   }' >"$plugin/.mcp.json"
   (cd "$plugin" && zip -qr "$out/plugin-$name.zip" .)
+  if [[ -n ${4:-} ]]; then
+    bash "$root/scripts/codex-plugin.sh" "$stage" "$plugin/.claude-plugin/plugin.json" "$4"
+  fi
 done
 
 (cd "$out" && sha256sum -- * >SHA256SUMS)

@@ -1,7 +1,7 @@
 name: release
 
 # A tag like v0.1.0 builds RustXNG and sharp-search for five platforms, publishes the release, and
-# updates the Claude Code marketplace file. "Run workflow" builds everything and keeps the files as
+# updates the Claude Code and Codex marketplaces. "Run workflow" keeps the files as
 # a build artifact, without publishing.
 
 on:
@@ -93,7 +93,43 @@ jobs:
           path: rustxng
           pattern: rustxng-*
       - name: Build the archives and the plugin zips
-        run: scripts/package.sh "${GITHUB_REF_NAME}" rustxng dist
+        run: scripts/package.sh "${GITHUB_REF_NAME}" rustxng dist "$RUNNER_TEMP/codex"
+      - name: Prepare the Codex plugin tree and marketplace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/codex-plugins; then
+            git fetch --depth=1 origin refs/heads/codex-plugins
+            parents=(-p FETCH_HEAD)
+          fi
+          # Keep native binaries out of main and out of the checkout's index.
+          tree=$(
+            export GIT_DIR="$PWD/.git" GIT_INDEX_FILE="$RUNNER_TEMP/plugin-index"
+            cd "$RUNNER_TEMP/codex"
+            export GIT_WORK_TREE="$PWD"
+            git add -f plugins
+            git write-tree
+          )
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Codex plugins: $GITHUB_REF_NAME")
+          bash scripts/codex-marketplace.sh "$RUNNER_TEMP/codex" "$commit" >"$RUNNER_TEMP/marketplace.json"
+          jq -e '[.plugins[].name] | sort == [
+            "sharp-search-linux-arm64", "sharp-search-linux-x64",
+            "sharp-search-macos-arm64", "sharp-search-macos-x64",
+            "sharp-search-windows-x64"
+          ]' "$RUNNER_TEMP/marketplace.json"
+          for plugin in "$RUNNER_TEMP"/codex/plugins/*; do
+            test -s "$plugin/skills/web/SKILL.md"
+            jq -e '.mcpServers["sharp-search"].cwd == "."' "$plugin/.mcp.json"
+          done
+          echo "PLUGIN_COMMIT=$commit" >>"$GITHUB_ENV"
+          tar -C "$RUNNER_TEMP/codex" -czf "$RUNNER_TEMP/codex-plugins.tar.gz" plugins
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codex-plugins
+          path: |
+            ${{ runner.temp }}/codex-plugins.tar.gz
+            ${{ runner.temp }}/marketplace.json
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -103,15 +139,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
-      - name: Update the marketplace file
+      - name: Publish Codex plugins and update both marketplaces
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          git fetch origin main
+          git fetch origin refs/heads/main:refs/remotes/origin/main
           git checkout -B main origin/main
-          mkdir -p .claude-plugin
+          mkdir -p .claude-plugin .agents/plugins
+          cp "$RUNNER_TEMP/marketplace.json" .agents/plugins/marketplace.json
           scripts/marketplace.sh "$GITHUB_REF_NAME" dist/SHA256SUMS >.claude-plugin/marketplace.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .claude-plugin/marketplace.json
-          git commit -m "Marketplace: $GITHUB_REF_NAME" || exit 0
-          git push origin main
+          git add .claude-plugin/marketplace.json .agents/plugins/marketplace.json
+          git commit -m "Marketplaces: $GITHUB_REF_NAME"
+          git push --atomic origin main "$PLUGIN_COMMIT:refs/heads/codex-plugins"

@@ -5,7 +5,8 @@ description: Use when you need to search the web or read a web page, especially 
 
 # Web search and page reading
 
-The sharp-search MCP server gives you two tools, `search` and `fetch`. Their full names start with
+Use the `search` and `fetch` tools from the `sharp-search` MCP server in Codex.
+In the Claude Code plugin their full names start with
 `mcp__plugin_sharp-search-<platform>_sharp-search__`.
 
 ## When to use which tool

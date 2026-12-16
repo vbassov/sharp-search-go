@@ -8,6 +8,26 @@ A Go rewrite of [Belluxx/sharp-search](https://github.com/Belluxx/sharp-search) 
 
 ## Install
 
+### As a Codex plugin
+
+With a Codex CLI that supports `git-subdir` marketplaces, run:
+
+```
+codex plugin marketplace add vbassov/sharp-search-go
+codex plugin add sharp-search-windows-x64@sharp-search-go
+```
+
+Replace `windows-x64` with `linux-x64`, `linux-arm64`, `macos-x64` or `macos-arm64`
+as needed. Start a new session and ask Codex to use Sharp Search. The plugin
+includes both binaries and the `web` skill. It uses the `standard` profile
+(API sources only). For a different profile, use the manual MCP setup below
+and append `--profile` with the desired value.
+
+Tagged releases publish native plugins on the `codex-plugins` branch and generate
+`.agents/plugins/marketplace.json` on `main` pinned to that release's plugin commit.
+The marketplace becomes available after the first such release. Manual workflow
+runs only produce build artifacts.
+
 ### As a Claude Code plugin
 
 Each platform is its own plugin, because a plugin is one folder and holds one binary.
@@ -29,6 +49,7 @@ The tools show up as `mcp__plugin_sharp-search-<platform>_sharp-search__search` 
 
 ```
 claude mcp add sharp-search -- /path/to/sharp-search
+codex mcp add sharp-search -- /path/to/sharp-search
 ```
 
 ### From source
