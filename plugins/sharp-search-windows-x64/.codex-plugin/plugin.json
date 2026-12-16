@@ -1,0 +1,12 @@
+{
+  "name": "sharp-search-windows-x64",
+  "version": "0.2.0",
+  "description": "Web search and page fetching for agents, with Safari TLS fingerprints. No browser, no API keys.",
+  "author": {
+    "name": "vbassov"
+  },
+  "repository": "https://github.com/vbassov/sharp-search-go",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

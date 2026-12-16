@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sharp-search": {
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec ./sharp-search --profile standard"
+      ],
+      "cwd": "."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "sharp-search": {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        ".\\sharp-search.exe",
+        "--profile",
+        "standard"
+      ],
+      "cwd": "."
+    }
+  }
+}
